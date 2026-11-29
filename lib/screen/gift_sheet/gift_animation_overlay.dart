@@ -193,6 +193,7 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
     with TickerProviderStateMixin {
   SVGAAnimationController? _controller;
   Timer? _safetyTimer;
+  Timer? _artDiagTimer;
   Ticker? _ticker;
   Duration? _tickerStart;
   Duration? _lastTick;
@@ -207,6 +208,13 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
   bool _finished = false;
   bool _svgaReady = false;
   bool _svgaFailed = false;
+
+  /// Whether the movie's own `gift` bitmap decoded on this device. When it did,
+  /// the movie draws the gift with its authored motion and the Flutter layer is
+  /// hidden. When it did not, the sprite is removed and the Flutter layer is
+  /// the only gift.
+  bool _giftBitmapReady = false;
+  bool _useArtworkLayer = true;
 
   bool get _isArabic =>
       SessionManager.instance.getLang() == 'ar' ||
@@ -243,7 +251,12 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
       Loggers.error(
           'GiftDiag id=${widget.gift.id} decode=failed source=$source '
           'error=$e');
-      if (mounted && !_finished) setState(() => _svgaFailed = true);
+      if (mounted && !_finished) {
+        setState(() {
+          _svgaFailed = true;
+          _useArtworkLayer = true;
+        });
+      }
       // Keep the default 4.8s clock: the artwork layer still plays in full.
     });
   }
@@ -268,15 +281,26 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
         .where((k) => !k.contains('.vector') && !bitmapKeys.contains(k))
         .toList()
       ..sort();
+    // The movie can draw its own gift when this bitmap decoded. In that case we
+    // keep the authored sprite (it has the real rotation/bounce) and hide the
+    // Flutter layer. Only when it is missing do we remove the sprite and use
+    // the bundled artwork as the sole gift.
+    final giftBitmapReady = movie.bitmapCache.containsKey('gift');
+    _giftBitmapReady = giftBitmapReady;
+    _useArtworkLayer = !giftBitmapReady;
     Loggers.error('GiftDiag id=${widget.gift.id} bitmaps=${bitmapKeys.length} '
-        'missing=${missingBitmaps.join("|")} sprites=${movie.sprites.length} '
+        'missing=${missingBitmaps.join("|")} giftBitmap=$giftBitmapReady '
+        'artwork=${GiftAnimationOverlay.heroAssetFor(widget.gift)} '
+        'sprites=${movie.sprites.length} '
         'frames=${movie.params.frames} fps=${movie.params.fps} '
         'viewBox=${movie.params.viewBoxWidth}x${movie.params.viewBoxHeight}');
 
-    // The Flutter artwork layer always draws the real gift on top. Remove the
-    // movie's own gift sprite so it can never appear twice on devices where
-    // bitmap decoding does work.
-    movie.sprites.removeWhere((s) => s.imageKey == 'gift');
+    // The Flutter artwork layer draws the real gift only when the movie cannot.
+    // When the bitmap is healthy, remove nothing: the authored gift sprite is
+    // the best-looking option and the Flutter layer is hidden in build().
+    if (!giftBitmapReady) {
+      movie.sprites.removeWhere((s) => s.imageKey == 'gift');
+    }
 
     controller.videoItem = movie;
 
@@ -319,6 +343,16 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
     // The computed timer is the authoritative end of the scene: the last
     // frames are fully transparent, so listening for "completed" is unreliable.
     setState(() => _svgaReady = true);
+    // One-shot diagnostic: proves whether the clock advanced and which path is
+    // drawing the gift. It reaches us through tbl_crash_reports.
+    _artDiagTimer?.cancel();
+    _artDiagTimer = Timer(const Duration(milliseconds: 1200), () {
+      if (!mounted || _finished) return;
+      Loggers.error('GiftDiag art id=${widget.gift.id} '
+          'progress=${_progress.value.toStringAsFixed(3)} '
+          'useArtwork=$_useArtworkLayer giftBitmap=$_giftBitmapReady '
+          'ready=$_svgaReady failed=$_svgaFailed');
+    });
     // Start after the build that mounts SVGAImage, so the painter is attached
     // before the first value is written.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -367,6 +401,7 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
     if (_finished) return;
     _finished = true;
     _safetyTimer?.cancel();
+    _artDiagTimer?.cancel();
     _ticker?.stop();
     widget.onDone();
   }
@@ -374,6 +409,7 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
   @override
   void dispose() {
     _safetyTimer?.cancel();
+    _artDiagTimer?.cancel();
     _ticker?.dispose();
     // SVGAAnimationController.dispose() releases its videoItem (autorelease).
     _controller?.dispose();
@@ -467,11 +503,11 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
                       )
                     else if (artworkImage == null)
                       _buildFallbackImage(),
-                    // The guaranteed gift layer. It is the exact 250x250 art
-                    // the movie was authored with, decoded by Flutter's asset
-                    // pipeline, so it works even when the movie's bitmap
-                    // decode fails on this device.
-                    if (artworkImage != null)
+                    // Fallback gift layer: only when the movie's own gift bitmap
+                    // failed to decode (the sprite is removed in that case) or
+                    // the whole movie failed. It is the exact 250x250 art the
+                    // movie was authored with.
+                    if (artworkImage != null && _useArtworkLayer)
                       _GiftArtworkLayer(
                         progress: _progress,
                         image: artworkImage,
@@ -581,6 +617,9 @@ class _GiftArtworkLayer extends StatelessWidget {
     <double>[0.46, -0.06, 2.6, 10],
   ];
 
+  /// One log per broken artwork asset instead of one per animation frame.
+  static final Set<String> _loggedErrors = <String>{};
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -670,7 +709,13 @@ class _GiftArtworkLayer extends StatelessWidget {
                       height: side * 0.8333,
                       fit: BoxFit.contain,
                       filterQuality: FilterQuality.medium,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                      errorBuilder: (_, error, __) {
+                        if (_loggedErrors.add(image)) {
+                          Loggers.error('GiftDiag artwork load failed '
+                              'image=$image error=$error');
+                        }
+                        return const SizedBox.shrink();
+                      },
                     ),
                   ),
                 ],
