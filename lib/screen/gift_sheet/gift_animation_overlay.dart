@@ -7,13 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svga/flutter_svga.dart';
 import 'package:nimiro/common/extensions/string_extension.dart';
-import 'package:get/get.dart';
 import 'package:nimiro/common/manager/haptic_manager.dart';
 import 'package:nimiro/common/manager/logger.dart';
-import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/model/general/settings_model.dart';
 import 'package:nimiro/screen/gift_sheet/gift_artwork.dart';
-import 'package:nimiro/utilities/text_style_custom.dart';
 
 /// TikTok-style gift overlay backed by real SVGA video animations.
 ///
@@ -100,7 +97,6 @@ class _GiftAnimationHostState extends State<GiftAnimationHost> {
   StreamSubscription<Gift>? _subscription;
   final List<Gift> _queue = <Gift>[];
   Gift? _current;
-  int _combo = 1;
   int _generation = 0;
 
   @override
@@ -111,16 +107,10 @@ class _GiftAnimationHostState extends State<GiftAnimationHost> {
 
   void _onGift(Gift gift) {
     final id = gift.id;
-    // Merge rapid repeats of the SAME gift into one "xN" combo, but only when
-    // it is consecutive. Never drop a different gift that is still queued.
-    if (_current != null && _current!.id == id) {
-      if (mounted) setState(() => _combo++);
-      return;
-    }
-    if (_queue.isNotEmpty && _queue.last.id == id) {
-      // The last queued gift has not started yet; just bump its combo.
-      return;
-    }
+    // Rapid repeats of the SAME gift are ignored while it is on screen; a
+    // different gift is never dropped.
+    if (_current != null && _current!.id == id) return;
+    if (_queue.isNotEmpty && _queue.last.id == id) return;
     _queue.add(gift);
     _pump();
   }
@@ -128,14 +118,11 @@ class _GiftAnimationHostState extends State<GiftAnimationHost> {
   void _pump() {
     if (_current != null || _queue.isEmpty || !mounted) return;
     final gift = _queue.removeAt(0);
-    var combo = 1;
     while (_queue.isNotEmpty && _queue.first.id == gift.id) {
       _queue.removeAt(0);
-      combo++;
     }
     setState(() {
       _current = gift;
-      _combo = combo;
       _generation++;
     });
   }
@@ -163,7 +150,6 @@ class _GiftAnimationHostState extends State<GiftAnimationHost> {
             key: ValueKey<int>(_generation),
             gift: gift,
             source: GiftAnimationOverlay.svgaAssetFor(gift) ?? '',
-            combo: _combo,
             onDone: () => _onDone(_generation),
           ),
       ],
@@ -174,14 +160,12 @@ class _GiftAnimationHostState extends State<GiftAnimationHost> {
 class _GiftSvgaAnimation extends StatefulWidget {
   final Gift gift;
   final String source;
-  final int combo;
   final VoidCallback onDone;
 
   const _GiftSvgaAnimation({
     super.key,
     required this.gift,
     required this.source,
-    required this.combo,
     required this.onDone,
   });
 
@@ -215,10 +199,6 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
   /// the only gift.
   bool _giftBitmapReady = false;
   bool _useArtworkLayer = true;
-
-  bool get _isArabic =>
-      SessionManager.instance.getLang() == 'ar' ||
-      Get.locale?.languageCode == 'ar';
 
   @override
   void initState() {
@@ -454,15 +434,6 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
 
   @override
   Widget build(BuildContext context) {
-    final name = widget.gift.nameFor(isArabic: _isArabic).trim();
-    final displayName = name.isEmpty ? (_isArabic ? 'هدية' : 'Gift') : name;
-    final sender = _isArabic ? 'أنت' : 'You';
-    final text =
-        _isArabic ? '$sender أرسلت $displayName' : '$sender sent $displayName';
-    // The host sits above GetMaterialApp, so a MediaQuery may not exist yet
-    // (e.g. very early startup). Fall back to zero instead of throwing.
-    final padding = MediaQuery.maybePaddingOf(context) ?? EdgeInsets.zero;
-    final bottom = padding.bottom + 84.0;
     // 92% of the screen width, capped so it looks right on tiny phones and
     // tablets. The old fixed 300x300 box made the 250px gift look small and
     // easy to miss on a 1080p phone.
@@ -515,70 +486,6 @@ class _GiftSvgaAnimationState extends State<_GiftSvgaAnimation>
                         duration: _sceneDuration,
                       ),
                   ],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: bottom,
-              child: Center(
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                  constraints: BoxConstraints(
-                    maxWidth:
-                        (MediaQuery.maybeSizeOf(context)?.width ?? 400) * .82,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: .58),
-                    borderRadius: BorderRadius.circular(22),
-                    border: Border.all(
-                      color: const Color(0xFFFF4D6D).withValues(alpha: .55),
-                      width: 1,
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFF4D6D).withValues(alpha: .3),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.person,
-                            size: 14, color: Colors.white),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          text,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyleCustom.outFitMedium500(
-                              fontSize: 12.5, color: Colors.white),
-                        ),
-                      ),
-                      if (widget.combo > 1) ...[
-                        const SizedBox(width: 6),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 6, vertical: 1),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFF4D6D),
-                            borderRadius: BorderRadius.circular(9),
-                          ),
-                          child: Text(
-                            'x${widget.combo}',
-                            style: TextStyleCustom.outFitBold700(
-                                fontSize: 11, color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
                 ),
               ),
             ),
