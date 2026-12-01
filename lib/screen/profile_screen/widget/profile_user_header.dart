@@ -405,6 +405,7 @@ class UserNameView extends StatelessWidget {
             }
           },
           child: Text('@${user?.username ?? ''}',
+              textDirection: TextDirection.ltr,
               style: TextStyleCustom.outFitLight300(
                   color: textLightGrey(context), fontSize: 16)),
         )
