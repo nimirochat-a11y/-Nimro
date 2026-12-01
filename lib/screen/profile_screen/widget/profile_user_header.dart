@@ -84,8 +84,8 @@ class ProfileUserHeader extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 spacing: 5,
                 children: [
-                  if (!isUserNotFound) UserLinkView(user: user),
                   if (!isUserNotFound) UserBioView(user: user),
+                  if (!isUserNotFound) UserLinkView(user: user),
                   isUserNotFound
                       ? const NoUserFoundButton()
                       : UserButtonView(
