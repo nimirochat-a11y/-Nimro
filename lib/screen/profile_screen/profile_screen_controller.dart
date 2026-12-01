@@ -7,6 +7,7 @@ import 'package:nimiro/common/enum/chat_enum.dart';
 import 'package:nimiro/common/extensions/list_extension.dart';
 import 'package:nimiro/common/extensions/user_extension.dart';
 import 'package:nimiro/common/manager/logger.dart';
+import 'package:nimiro/common/manager/report_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/service/api/moderator_service.dart';
 import 'package:nimiro/common/service/api/post_service.dart';
@@ -26,7 +27,6 @@ import 'package:nimiro/screen/create_feed_screen/create_feed_screen.dart';
 import 'package:nimiro/screen/post_screen/post_screen_controller.dart';
 import 'package:nimiro/screen/profile_screen/widget/post_options_sheet.dart';
 import 'package:nimiro/screen/reels_screen/reel/reel_page_controller.dart';
-import 'package:nimiro/screen/report_sheet/report_sheet.dart';
 import 'package:nimiro/screen/story_view_screen/story_view_screen.dart';
 import 'package:nimiro/utilities/app_res.dart';
 
@@ -139,7 +139,9 @@ class ProfileScreenController extends BlockUserController
         type: PostType.posts,
         userId:
             userData.value?.id?.toInt() ?? SessionManager.instance.getUserID(),
-        lastItemId: isEmpty ? null : (posts.lastOrNull?.repostId ?? posts.lastOrNull?.id)?.toInt(),
+        lastItemId: isEmpty
+            ? null
+            : (posts.lastOrNull?.repostId ?? posts.lastOrNull?.id)?.toInt(),
       );
 
       if (isEmpty) {
@@ -150,7 +152,8 @@ class ProfileScreenController extends BlockUserController
       }
 
       for (var post in (items?.posts ?? [])) {
-        if (posts.firstWhereOrNull((element) => element.id == post.id) == null) {
+        if (posts.firstWhereOrNull((element) => element.id == post.id) ==
+            null) {
           posts.add(post);
         }
       }
@@ -209,8 +212,7 @@ class ProfileScreenController extends BlockUserController
   }
 
   void reportUser(User? user) {
-    Get.bottomSheet(ReportSheet(id: user?.id, reportType: ReportType.user),
-        isScrollControlled: true);
+    ReportManager.reportUser(user?.id);
   }
 
   onPinUnpinReel(Post post) async {

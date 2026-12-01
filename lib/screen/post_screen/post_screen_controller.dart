@@ -9,6 +9,7 @@ import 'package:nimiro/common/manager/activity_tracker.dart';
 import 'package:nimiro/common/manager/firebase_notification_manager.dart';
 import 'package:nimiro/common/manager/haptic_manager.dart';
 import 'package:nimiro/common/manager/logger.dart';
+import 'package:nimiro/common/manager/report_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/manager/share_manager.dart';
 import 'package:nimiro/common/service/api/moderator_service.dart';
@@ -23,7 +24,6 @@ import 'package:nimiro/screen/comment_sheet/comment_sheet.dart';
 import 'package:nimiro/screen/comment_sheet/comment_sheet_controller.dart';
 import 'package:nimiro/screen/gift_sheet/send_gift_sheet_controller.dart';
 import 'package:nimiro/screen/profile_screen/profile_screen_controller.dart';
-import 'package:nimiro/screen/report_sheet/report_sheet.dart';
 
 class PostScreenController extends BaseController {
   Timer? _debounce;
@@ -285,9 +285,7 @@ class PostScreenController extends BaseController {
   }
 
   void handleReport(Post? post) {
-    if (post == null) return;
-    Get.bottomSheet(ReportSheet(id: post.id, reportType: ReportType.post),
-        isScrollControlled: true);
+    ReportManager.reportPost(post?.id);
   }
 
   void notifyCommentSheet(PostByIdData? data) {

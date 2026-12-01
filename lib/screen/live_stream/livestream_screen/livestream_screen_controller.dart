@@ -13,6 +13,7 @@ import 'package:nimiro/common/extensions/user_extension.dart';
 import 'package:nimiro/common/manager/firebase_notification_manager.dart';
 import 'package:nimiro/common/manager/haptic_manager.dart';
 import 'package:nimiro/common/manager/logger.dart';
+import 'package:nimiro/common/manager/report_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/service/api/notification_service.dart';
 import 'package:nimiro/common/widget/confirmation_dialog.dart';
@@ -29,7 +30,6 @@ import 'package:nimiro/screen/live_stream/live_stream_end_screen/live_stream_end
 import 'package:nimiro/screen/live_stream/live_stream_end_screen/widget/livestream_summary.dart';
 import 'package:nimiro/screen/live_stream/livestream_screen/audience/widget/live_stream_join_sheet.dart';
 import 'package:nimiro/screen/live_stream/livestream_screen/host/widget/live_stream_host_top_view.dart';
-import 'package:nimiro/screen/report_sheet/report_sheet.dart';
 import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/utilities/asset_res.dart';
 import 'package:nimiro/utilities/firebase_const.dart';
@@ -1179,8 +1179,7 @@ class LivestreamScreenController extends BaseController {
   }
 
   void reportUser(int? userId) {
-    Get.bottomSheet(ReportSheet(reportType: ReportType.user, id: userId),
-        isScrollControlled: true);
+    ReportManager.reportUser(userId);
   }
 
   void _timerStart(VoidCallback callBack) {

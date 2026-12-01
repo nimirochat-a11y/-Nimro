@@ -13,6 +13,7 @@ import 'package:nimiro/common/functions/media_picker_helper.dart';
 import 'package:nimiro/common/controller/firebase_firestore_controller.dart';
 import 'package:nimiro/common/manager/firebase_notification_manager.dart';
 import 'package:nimiro/common/manager/logger.dart';
+import 'package:nimiro/common/manager/report_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/service/api/common_service.dart';
 import 'package:nimiro/common/service/api/notification_service.dart';
@@ -43,7 +44,6 @@ import 'package:nimiro/screen/post_screen/post_screen_controller.dart';
 import 'package:nimiro/screen/post_screen/single_post_screen.dart';
 import 'package:nimiro/screen/reels_screen/reel/reel_page_controller.dart';
 import 'package:nimiro/screen/reels_screen/reels_screen.dart';
-import 'package:nimiro/screen/report_sheet/report_sheet.dart';
 import 'package:nimiro/screen/story_view_screen/story_view_screen.dart';
 import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/utilities/color_res.dart';
@@ -883,10 +883,7 @@ class ChatScreenController extends BlockUserController
   }
 
   void onReportUser(ChatThread chatThread) {
-    Get.bottomSheet(
-        ReportSheet(
-            reportType: ReportType.user, id: chatThread.chatUser?.userId),
-        isScrollControlled: true);
+    ReportManager.reportUser(chatThread.chatUser?.userId);
   }
 
   void toggleBlockUnblock(ChatThread chatThread) {

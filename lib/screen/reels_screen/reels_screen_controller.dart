@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:nimiro/common/controller/base_controller.dart';
 import 'package:nimiro/common/manager/activity_tracker.dart';
 import 'package:nimiro/common/manager/logger.dart';
+import 'package:nimiro/common/manager/report_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/model/post_story/comment/fetch_comment_model.dart';
 import 'package:nimiro/model/post_story/post_model.dart';
@@ -13,7 +14,6 @@ import 'package:nimiro/screen/dashboard_screen/dashboard_screen_controller.dart'
 import 'package:nimiro/screen/profile_screen/profile_screen_controller.dart';
 import 'package:nimiro/screen/profile_screen/widget/post_options_sheet.dart';
 import 'package:nimiro/screen/reels_screen/reel/reel_page_controller.dart';
-import 'package:nimiro/screen/report_sheet/report_sheet.dart';
 
 class ReelsScreenController extends BaseController {
   static const String tag = "REEL";
@@ -27,10 +27,11 @@ class ReelsScreenController extends BaseController {
   final RxBool isRefreshing = false.obs;
   CommentHelper commentHelper = CommentHelper();
 
-  ReelsScreenController({required this.reels,
-    required this.currentIndex,
-    this.onFetchMoreData,
-    this.isHomePage = false});
+  ReelsScreenController(
+      {required this.reels,
+      required this.currentIndex,
+      this.onFetchMoreData,
+      this.isHomePage = false});
 
   @override
   void onInit() {
@@ -112,9 +113,9 @@ class ReelsScreenController extends BaseController {
   }
 
   void onReportTap() {
-    Get.bottomSheet(
-        ReportSheet(reportType: ReportType.post, id: reels[currentIndex.value].id?.toInt()),
-        isScrollControlled: true);
+    final index = currentIndex.value;
+    if (index < 0 || index >= reels.length) return;
+    ReportManager.reportPost(reels[index].id);
   }
 
   void onUpdateComment(Comment comment, bool isReplyComment) {
@@ -135,13 +136,14 @@ class ReelsScreenController extends BaseController {
 
     final controller = Get.isRegistered<ProfileScreenController>(tag: tag)
         ? Get.find<ProfileScreenController>(tag: tag)
-        : Get.put(ProfileScreenController(SessionManager.instance.getUser().obs, (user) {}),
+        : Get.put(
+            ProfileScreenController(
+                SessionManager.instance.getUser().obs, (user) {}),
             tag: tag);
 
     Get.bottomSheet(
         PostOptionsSheet(
           controller: controller,
-
         ),
         isScrollControlled: true);
   }
