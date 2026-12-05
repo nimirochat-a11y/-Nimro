@@ -385,7 +385,7 @@ class LiveStreamEmptyState extends StatelessWidget {
                 color: isDark ? Colors.white70 : ColorRes.textDarkGrey),
             const SizedBox(height: 14),
             Text(
-              hasError ? 'Live streams unavailable' : LKey.noLivestreamsTitle.tr,
+              hasError ? LKey.liveStreamsUnavailable.tr : LKey.noLivestreamsTitle.tr,
               style: TextStyleCustom.unboundedSemiBold600(
                 color: isDark ? Colors.white : ColorRes.textDarkGrey,
                 fontSize: 17,
@@ -403,7 +403,7 @@ class LiveStreamEmptyState extends StatelessWidget {
             ),
             if (hasError) ...[
               const SizedBox(height: 16),
-              TextButton(onPressed: () => onRetry(), child: const Text('Retry')),
+              TextButton(onPressed: () => onRetry(), child: Text(LKey.retry.tr)),
             ],
           ],
         ),

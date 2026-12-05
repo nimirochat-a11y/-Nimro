@@ -233,13 +233,17 @@ class ChatScreenController extends BlockUserController
     usersStreams.addAll([otherSub, mySub]);
   }
 
+  String _blockedMessage() {
+    final username = conversationUser.value.chatUser?.username ?? '';
+    return LKey.cannotMessageBlocked.tr.replaceAll('@username', username);
+  }
+
   void onSendTextMessage() async {
     String text = textController.text.trim();
     textController.clear();
     isTextEmpty.value = true;
     if (conversationUser.value.iAmBlocked ?? false) {
-      return showSnackBar(
-          'You cannot message ${conversationUser.value.chatUser?.username} because you are blocked by them.');
+      return showSnackBar(_blockedMessage());
     }
     sendMessageToFireStore(type: MessageType.text, textMessage: text);
   }
@@ -514,8 +518,7 @@ class ChatScreenController extends BlockUserController
   RxBool isLoading = false.obs;
   onChatActionTap(ChatAction action) {
     if (conversationUser.value.iAmBlocked ?? false) {
-      return showSnackBar(
-          'You cannot message ${conversationUser.value.chatUser?.username} because you are blocked by them.');
+      return showSnackBar(_blockedMessage());
     }
     FocusManager.instance.primaryFocus?.unfocus();
     switch (action) {
@@ -536,8 +539,7 @@ class ChatScreenController extends BlockUserController
 
   void onCameraTap() {
     if (conversationUser.value.iAmBlocked ?? false) {
-      return showSnackBar(
-          'You cannot message ${conversationUser.value.chatUser?.username} because you are blocked by them.');
+      return showSnackBar(_blockedMessage());
     }
     FocusManager.instance.primaryFocus?.unfocus();
     Get.bottomSheet(SelectMediaSheet(

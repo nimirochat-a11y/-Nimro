@@ -69,7 +69,7 @@ class LivestreamView extends StatelessWidget {
   Widget _buildEmptyView() {
     return Center(
         child: Text(
-      'No users in livestream',
+      LKey.noUsersInLivestream.tr,
       style: TextStyleCustom.unboundedMedium500(color: Colors.white),
     ));
   }

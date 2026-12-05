@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/screen/camera_edit_screen/text_story/story_text_view_controller.dart';
 import 'package:nimiro/utilities/text_style_custom.dart';
 import 'package:nimiro/utilities/theme_res.dart';
@@ -41,7 +42,7 @@ class StoryTextFontStyle extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           Text(
-            'Align'.toUpperCase(),
+            LKey.align.tr.toUpperCase(),
             style: TextStyleCustom.outFitRegular400(color: whitePure(context), fontSize: 12),
           )
         ],

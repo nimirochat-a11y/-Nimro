@@ -434,7 +434,7 @@ class FilterThumbnail extends StatelessWidget {
             ),
           ),
           Text(
-            filter.filterName.capitalizeFirst ?? '',
+            filter.filterName.tr,
             style: TextStyleCustom.unboundedRegular400(
               fontSize: 12,
               color: whitePure(context),

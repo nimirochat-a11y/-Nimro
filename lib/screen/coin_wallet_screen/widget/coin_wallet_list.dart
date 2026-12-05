@@ -33,7 +33,7 @@ class CoinWalletList extends StatelessWidget {
           height: 120,
           child: Center(
             child: Text(
-              'No coin packages yet',
+              LKey.noCoinPackagesYet.tr,
               style: TextStyleCustom.outFitRegular400(
                   color: ColorRes.textLightGrey, fontSize: 13),
             ),

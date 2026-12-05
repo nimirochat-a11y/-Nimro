@@ -7,6 +7,7 @@ import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/service/api/gift_wallet_service.dart';
 import 'package:nimiro/common/service/api/user_service.dart';
 import 'package:nimiro/common/service/subscription/subscription_manager.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/general/settings_model.dart';
 import 'package:nimiro/model/user_model/user_model.dart';
 import 'package:nimiro/utilities/currency_by_country.dart';
@@ -155,8 +156,7 @@ class CoinWalletScreenController extends BaseController {
       // No store product is wired to this package (placeholder store id, or a
       // release built without RevenueCat credentials). Say so instead of
       // throwing a StateError from firstWhere.
-      showSnackBar(
-          'This package is not linked to a store product yet. Please contact support.');
+      showSnackBar(LKey.coinPackageNotLinked.tr);
       return;
     }
     showLoader(barrierDismissible: false);

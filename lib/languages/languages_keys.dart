@@ -742,4 +742,22 @@ class LKey {
   static const String chatAStoryReply = "a Story Reply";
   static const String chatPostMessage = "You sent @username's post";
   static const String chatPostMessageReceived = "Sent you @username's post";
+
+  // Remaining user-facing strings outside the main translation groups.
+  static const String noCoinPackagesYet = "No coin packages yet";
+  static const String coinPackageNotLinked =
+      "This package is not linked to a store product yet. Please contact support.";
+  static const String liveStreamsUnavailable = "Live streams unavailable";
+  static const String unableToLoadLiveStreams =
+      "Unable to load live streams. Please try again.";
+  static const String uploadFailed = "Upload failed";
+  static const String postFailed = "Post failed";
+  static const String instagramNotInstalled = "Instagram is not installed";
+  static const String cannotMessageBlocked =
+      "You cannot message @username because you are blocked by them.";
+  static const String unknownArtist = "Unknown";
+  static const String liveSignCheckFailed =
+      "Please check AppSign is correct or not on ZEGO manage console";
+  static const String none = "None";
+  static const String align = "Align";
 }

@@ -214,10 +214,9 @@ class LivestreamScreenController extends BaseController {
 
       if (result.errorCode != 0) {
         if (result.errorCode == 1001005) {
-          showSnackBar(
-              'Please check AppSign is correct or not on ZEGO manage console');
+          showSnackBar(LKey.liveSignCheckFailed.tr);
         } else {
-          showSnackBar('loginRoom failed: ${result.errorCode}');
+          showSnackBar('${LKey.joinRoomFailed.tr}: ${result.errorCode}');
         }
         Loggers.error('Login Error : ${result.errorCode}');
         return result;

@@ -532,7 +532,7 @@ class CreateFeedScreenController extends BaseController {
       if (selectedMusic == null) {
         final duration = Duration(seconds: content.duration ?? 0);
 
-        final String artistName = myUser?.username ?? 'Unknown';
+        final String artistName = myUser?.username ?? LKey.unknownArtist.tr;
 
         Loggers.info('Extracting audio from video...');
         bool? success = await _retrytechPlugin.extractAudio(
@@ -615,12 +615,12 @@ class CreateFeedScreenController extends BaseController {
     if (response == null || response['__error'] != null) {
       deleteFiles([videoPath, content.thumbNail ?? '', extractAudioPath]);
       return failedResponseSnackBar(
-          message: '${response?['__error'] ?? 'Upload failed'}');
+          message: '${response?['__error'] ?? LKey.uploadFailed.tr}');
     }
     if (response['status'] != true) {
       deleteFiles([videoPath, content.thumbNail ?? '', extractAudioPath]);
       return failedResponseSnackBar(
-          message: '${response['message'] ?? 'Post failed'}');
+          message: '${response['message'] ?? LKey.postFailed.tr}');
     }
     return PostModel.fromJson(response);
   }
@@ -747,11 +747,11 @@ class CreateFeedScreenController extends BaseController {
     deleteFiles(imgTemp);
     if (response == null || response['__error'] != null) {
       return failedResponseSnackBar(
-          message: '${response?['__error'] ?? 'Upload failed'}');
+          message: '${response?['__error'] ?? LKey.uploadFailed.tr}');
     }
     if (response['status'] != true) {
       return failedResponseSnackBar(
-          message: '${response['message'] ?? 'Post failed'}');
+          message: '${response['message'] ?? LKey.postFailed.tr}');
     }
     return PostModel.fromJson(response);
   }
@@ -862,11 +862,11 @@ class CreateFeedScreenController extends BaseController {
     deleteFiles(vidTemp);
     if (response == null || response['__error'] != null) {
       return failedResponseSnackBar(
-          message: '${response?['__error'] ?? 'Upload failed'}');
+          message: '${response?['__error'] ?? LKey.uploadFailed.tr}');
     }
     if (response['status'] != true) {
       return failedResponseSnackBar(
-          message: '${response['message'] ?? 'Post failed'}');
+          message: '${response['message'] ?? LKey.postFailed.tr}');
     }
     return PostModel.fromJson(response);
   }

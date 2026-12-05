@@ -107,7 +107,7 @@ class LiveStreamSearchScreenController extends BaseController {
       isLoading.value = false; // Hide loader after initial fetch
     }, onError: (Object error) {
       Loggers.error('Error loading livestreams: $error');
-      liveStreamError.value = 'Unable to load live streams. Please try again.';
+      liveStreamError.value = LKey.unableToLoadLiveStreams.tr;
       isLoading.value = false;
     });
   }

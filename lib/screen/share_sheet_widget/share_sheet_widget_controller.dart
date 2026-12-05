@@ -160,7 +160,7 @@ class ShareSheetWidgetController extends BaseController {
           if (result.status == true) {
             increaseShareCount(postId);
           } else if (result.message == 'ACTIVITY_NOT_FOUND') {
-            showSnackBar('instagramNotInstalled');
+            showSnackBar(LKey.instagramNotInstalled.tr);
           }
         } else {
           try {

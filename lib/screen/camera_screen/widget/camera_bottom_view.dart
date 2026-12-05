@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:nimiro/common/extensions/string_extension.dart';
 import 'package:nimiro/common/widget/custom_border_round_icon.dart';
 import 'package:nimiro/common/widget/dashed_circle_painter.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/general/settings_model.dart';
 import 'package:nimiro/screen/camera_screen/camera_screen.dart';
 import 'package:nimiro/screen/camera_screen/camera_screen_controller.dart';
@@ -88,7 +89,7 @@ class _EffectList extends StatelessWidget {
     List<DeepARFilters> deepARFilters =
         controller.appSetting?.deepARFilters ?? [];
     deepARFilters.insert(
-        0, DeepARFilters(id: -1, title: 'None', image: AssetRes.icNoFilter));
+        0, DeepARFilters(id: -1, title: LKey.none.tr, image: AssetRes.icNoFilter));
     return SizedBox(
       height: 89,
       child: ListView.builder(

@@ -87,8 +87,44 @@ void main() {
       LKey.chatAStoryReply,
       LKey.chatPostMessage,
       LKey.chatPostMessageReceived,
+      LKey.noCoinPackagesYet,
+      LKey.coinPackageNotLinked,
+      LKey.liveStreamsUnavailable,
+      LKey.unableToLoadLiveStreams,
+      LKey.uploadFailed,
+      LKey.postFailed,
+      LKey.instagramNotInstalled,
+      LKey.cannotMessageBlocked,
+      LKey.unknownArtist,
+      LKey.liveSignCheckFailed,
+      LKey.none,
+      LKey.align,
     ];
     for (final key in keys) {
+      expect(en.containsKey(key), isTrue, reason: 'missing from en: $key');
+      expect(ar.containsKey(key), isTrue, reason: 'missing from ar: $key');
+      expect(ar[key], isNot(key),
+          reason: 'Arabic value is still English: $key');
+    }
+  });
+
+  test('camera colour-filter names are translated', () {
+    const filters = [
+      'Normal',
+      'Vintage',
+      'Warm',
+      'Cool',
+      'Grayscale',
+      'Low Saturation',
+      'Night Vision',
+      'Vintage Purple',
+      'Cool Tone',
+      'Warm Tone',
+      'Shadow Boost',
+      'Faded',
+      'Green Boost',
+    ];
+    for (final key in filters) {
       expect(en.containsKey(key), isTrue, reason: 'missing from en: $key');
       expect(ar.containsKey(key), isTrue, reason: 'missing from ar: $key');
       expect(ar[key], isNot(key),
