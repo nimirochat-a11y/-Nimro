@@ -2,18 +2,18 @@ class LocalTranslations {
   static const Map<String, Map<String, String>> maps = {
     'en': {
       "Language": "Language",
-      "FROM AROUND\\nTHE WORLD": "FROM AROUND\\nTHE WORLD",
+      "FROM AROUND\nTHE WORLD": "FROM AROUND\nTHE WORLD",
       "Continue": "Continue",
-      "Share your talent with the\\npeople around the world\\nand build your healthy fanbase.":
-          "Share your talent with the\\npeople around the world\\nand build your healthy fanbase.",
+      "Share your talent with the\npeople around the world\nand build your healthy fanbase.":
+          "Share your talent with the\npeople around the world\nand build your healthy fanbase.",
       "Next": "Next",
-      "GET\\nAPPRECIATED": "GET\\nAPPRECIATED",
+      "GET\nAPPRECIATED": "GET\nAPPRECIATED",
       "Select": "Select",
-      "Collect likes and comments\\nfrom your fans, which boosts\\nyou to create more content!":
-          "Collect likes and comments\\nfrom your fans, which boosts\\nyou to create more content!",
-      "MULTIPLE SOCIAL\\nGATEWAYS": "MULTIPLE SOCIAL\\nGATEWAYS",
-      "Post Reels, Images, Videos, Go\\nLive. Choose any way\\nfits to you & your audience!":
-          "Post Reels, Images, Videos, Go\\nLive. Choose any way\\nfits to you & your audience!",
+      "Collect likes and comments\nfrom your fans, which boosts\nyou to create more content!":
+          "Collect likes and comments\nfrom your fans, which boosts\nyou to create more content!",
+      "MULTIPLE SOCIAL\nGATEWAYS": "MULTIPLE SOCIAL\nGATEWAYS",
+      "Post Reels, Images, Videos, Go\nLive. Choose any way\nfits to you & your audience!":
+          "Post Reels, Images, Videos, Go\nLive. Choose any way\nfits to you & your audience!",
       "Nearby": "Nearby",
       "Following": "Following",
       "Followers Only": "Followers Only",
@@ -129,8 +129,8 @@ class LocalTranslations {
       "Mentions": "Mentions",
       "Gifts Received": "Gifts Received",
       "Chat Message": "Chat Message",
-      "Subscribe to Plus and have \\nad-free experience and verified\\nicon on your profile.":
-          "Subscribe to Plus and have \\nad-free experience and verified\\nicon on your profile.",
+      "Subscribe to Plus and have \nad-free experience and verified\nicon on your profile.":
+          "Subscribe to Plus and have \nad-free experience and verified\nicon on your profile.",
       "No Ads": "No Ads",
       "Get Verified": "Get Verified",
       "Subscribe Now": "Subscribe Now",
@@ -239,7 +239,7 @@ class LocalTranslations {
       "Start Live": "Start Live",
       "Stop": "Stop",
       "Start Battle": "Start Battle",
-      "Battle\\nStarting\\nin": "Battle\\nStarting\\nin",
+      "Battle\nStarting\nin": "Battle\nStarting\nin",
       "Cancel": "Cancel",
       "Yes": "Yes",
       "Members": "Members",
@@ -439,8 +439,8 @@ class LocalTranslations {
           "@chat_user_name wants to chat with you. Approve it if you want to chat.",
       "You cannot send messages to this account unless you unblock them.":
           "You cannot send messages to this account unless you unblock them.",
-      "You Blocked @block_user_name \\nYou cannot send messages to this account unless you unblock them.":
-          "You Blocked @block_user_name \\nYou cannot send messages to this account unless you unblock them.",
+      "You Blocked @block_user_name \nYou cannot send messages to this account unless you unblock them.":
+          "You Blocked @block_user_name \nYou cannot send messages to this account unless you unblock them.",
       "You are blocked by this user.": "You are blocked by this user.",
       "Copied to clipboard.": "Copied to clipboard.",
       "Message sent": "Message sent",
@@ -450,16 +450,16 @@ class LocalTranslations {
           "Are you sure you want to delete this music? This action cannot be undone.",
       "Session Expired – Logged in on Another Device":
           "Session Expired – Logged in on Another Device",
-      "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\\n\\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.":
-          "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\\n\\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.",
+      "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\n\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.":
+          "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\n\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.",
       "Your Account Has Been Frozen": "Your Account Has Been Frozen",
       "Request to Unfreeze My Account": "Request to Unfreeze My Account",
-      "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\\n\\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\\n\\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\\n\\nThank you for your patience and understanding.":
-          "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\\n\\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\\n\\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\\n\\nThank you for your patience and understanding.",
+      "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\n\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\n\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\n\nThank you for your patience and understanding.":
+          "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\n\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\n\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\n\nThank you for your patience and understanding.",
       "Text is rejected because it includes such things:":
-          "Text is rejected because it includes such things: ",
+          "Text is rejected because it includes such things:",
       "Media is rejected because it contains such things:":
-          "Media is rejected because it contains such things: ",
+          "Media is rejected because it contains such things:",
       "Restrict users requests to join.": "Restrict users requests to join.",
       "End This Stream!": "End This Stream!",
       "Do you really want to end this streaming?":
@@ -517,8 +517,8 @@ class LocalTranslations {
           "You can’t leave the live stream while a battle is in progress.",
       "Get Back": "Get Back",
       "Exit Live Stream?": "Exit Live Stream?",
-      "Are you sure you want to leave the live stream?\\nIf the stream has ended, you won't be able to join again.":
-          "Are you sure you want to leave the live stream?\\nIf the stream has ended, you won't be able to join again. ",
+      "Are you sure you want to leave the live stream?\nIf the stream has ended, you won't be able to join again.":
+          "Are you sure you want to leave the live stream?\nIf the stream has ended, you won't be able to join again.",
       "Scan QR Code": "Scan QR Code",
       "Scan the QR of the profile you want to search.":
           "Scan the QR of the profile you want to search.",
@@ -647,8 +647,8 @@ class LocalTranslations {
           "You can only review your settings right now.",
       "This user is not receiving messages right now.":
           "This user is not receiving messages right now.",
-      "It looks like you are not\\nconnected to the internet":
-          "It looks like you are not\\nconnected to the internet",
+      "It looks like you are not\nconnected to the internet":
+          "It looks like you are not\nconnected to the internet",
       "Download failed.": "Download failed.",
       "From": "From",
       "Something went wrong.": "Something went wrong.",
@@ -688,21 +688,73 @@ class LocalTranslations {
       "Insufficient balance": "Insufficient balance",
       "Realistic": "Realistic",
       "Sent": "Sent",
+      "Email is not valid": "Email is not valid",
+      "No Post": "No Post",
+      "Share Profile": "Share Profile",
+      "The host has turned off your Video.":
+          "The host has turned off your Video.",
+      "The host has turned off your Audio.":
+          "The host has turned off your Audio.",
+      "The Co-Host has turned off your Video.":
+          "The Co-Host has turned off your Video.",
+      "The Co-Host has turned off your Audio.":
+          "The Co-Host has turned off your Audio.",
+      "Your Profile is already in use for Dummy Live from admin panel. So you can't start livestreaming now.":
+          "Your Profile is already in use for Dummy Live from admin panel. So you can't start livestreaming now.",
+      "Failed to copy to clipboard": "Failed to copy to clipboard",
+      "Post not found": "Post not found",
+      "Invalid content": "Invalid content",
+      "Video not found": "Video not found",
+      "Audio extraction failed.": "Audio extraction failed.",
+      "No images to upload": "No images to upload",
+      "Color filter failed": "Color filter failed",
+      "Apple sign-in could not be completed":
+          "Apple sign-in could not be completed",
+      "An error occurred. Please try again.":
+          "An error occurred. Please try again.",
+      "Image saved successfully.": "Image saved successfully.",
+      "Url Not found": "Url Not found",
+      "Capture File not found": "Capture File not found",
+      "Something went wrong while joining the room.":
+          "Something went wrong while joining the room.",
+      "Local View not found": "Local View not found",
+      "No One Can live": "No One Can live",
+      "No users in livestream": "No users in livestream",
+      "Welcome to Nimiro support. Write your message and we will reply as soon as possible.":
+          "Welcome to Nimiro support. Write your message and we will reply as soon as possible.",
+      "Shared a Photo": "Shared a Photo",
+      "Shared a Video": "Shared a Video",
+      "Shared a Post": "Shared a Post",
+      "🎙️ Sent a voice message": "🎙️ Sent a voice message",
+      "Sent a Gift": "Sent a Gift",
+      "Sent a GIF": "Sent a GIF",
+      "Sent a Story Reply": "Sent a Story Reply",
+      "You: ": "You: ",
+      "You sent ": "You sent ",
+      "Sent you ": "Sent you ",
+      "an Image": "an Image",
+      "a Video": "a Video",
+      "a Gift": "a Gift",
+      "a voice message": "a voice message",
+      "a GIF": "a GIF",
+      "a Story Reply": "a Story Reply",
+      "You sent @username's post": "You sent @username's post",
+      "Sent you @username's post": "Sent you @username's post",
     },
     'ar': {
       "Language": "لغة",
-      "FROM AROUND\\nTHE WORLD": "من جميع أنحاء\\nالعالم",
+      "FROM AROUND\nTHE WORLD": "من جميع أنحاء\nالعالم",
       "Continue": "متابعة",
-      "Share your talent with the\\npeople around the world\\nand build your healthy fanbase.":
-          "شارك موهبتك مع\\nالناس حول العالم\\nوابنِ قاعدة معجبين نشطة.",
+      "Share your talent with the\npeople around the world\nand build your healthy fanbase.":
+          "شارك موهبتك مع\nالناس حول العالم\nوابنِ قاعدة معجبين نشطة.",
       "Next": "التالي",
-      "GET\\nAPPRECIATED": "احصل على\\nالتقدير",
+      "GET\nAPPRECIATED": "احصل على\nالتقدير",
       "Select": "تحديد",
-      "Collect likes and comments\\nfrom your fans, which boosts\\nyou to create more content!":
-          "اجمع الإعجابات والتعليقات\\nمن معجبيك، مما يحفزك\\nعلى إنشاء المزيد من المحتوى!",
-      "MULTIPLE SOCIAL\\nGATEWAYS": "بوابات تواصل اجتماعي\\nمتعددة",
-      "Post Reels, Images, Videos, Go\\nLive. Choose any way\\nfits to you & your audience!":
-          "انشر ريلز، صور، فيديوهات، بث\\nمباشر. اختر أي طريقة\\nتناسبك وتناسب جمهورك!",
+      "Collect likes and comments\nfrom your fans, which boosts\nyou to create more content!":
+          "اجمع الإعجابات والتعليقات\nمن معجبيك، مما يحفزك\nعلى إنشاء المزيد من المحتوى!",
+      "MULTIPLE SOCIAL\nGATEWAYS": "بوابات تواصل اجتماعي\nمتعددة",
+      "Post Reels, Images, Videos, Go\nLive. Choose any way\nfits to you & your audience!":
+          "انشر ريلز، صور، فيديوهات، بث\nمباشر. اختر أي طريقة\nتناسبك وتناسب جمهورك!",
       "Nearby": "بالقرب",
       "Following": "يتابع",
       "Followers Only": "المتابِعون فقط",
@@ -817,7 +869,7 @@ class LocalTranslations {
       "Mentions": "الإشارات",
       "Gifts Received": "الهدايا المستلمة",
       "Chat Message": "رسالة الدردشة",
-      "Subscribe to Plus and have \\nad-free experience and verified\\nicon on your profile.":
+      "Subscribe to Plus and have \nad-free experience and verified\nicon on your profile.":
           "اشترك في Plus واستمتع بتجربة خالية من الإعلانات وعلامة التحقق على ملفك الشخصي.",
       "No Ads": "بدون إعلانات",
       "Get Verified": "احصل على التحقق",
@@ -923,7 +975,7 @@ class LocalTranslations {
       "Start Live": "بدء البث",
       "Stop": "إيقاف",
       "Start Battle": "بدء المعركة",
-      "Battle\\nStarting\\nin": "المعركة\\nتبدأ\\nخلال",
+      "Battle\nStarting\nin": "المعركة\nتبدأ\nخلال",
       "Cancel": "إلغاء",
       "Yes": "نعم",
       "Members": "الأعضاء",
@@ -1122,8 +1174,8 @@ class LocalTranslations {
           "@chat_user_name يريد الدردشة معك. قم بالموافقة إذا كنت ترغب في الدردشة.",
       "You cannot send messages to this account unless you unblock them.":
           "لا يمكنك إرسال رسائل إلى هذا الحساب إلا إذا قمت بإلغاء حظره.",
-      "You Blocked @block_user_name \\nYou cannot send messages to this account unless you unblock them.":
-          "لقد حظرت @block_user_name \\nلا يمكنك إرسال رسائل إلى هذا الحساب إلا إذا قمت بإلغاء حظره.",
+      "You Blocked @block_user_name \nYou cannot send messages to this account unless you unblock them.":
+          "لقد حظرت @block_user_name \nلا يمكنك إرسال رسائل إلى هذا الحساب إلا إذا قمت بإلغاء حظره.",
       "You are blocked by this user.": "تم حظرك بواسطة هذا المستخدم.",
       "Copied to clipboard.": "تم النسخ إلى الحافظة.",
       "Message sent": "تم إرسال الرسالة",
@@ -1133,12 +1185,12 @@ class LocalTranslations {
           "هل أنت متأكد أنك تريد حذف هذه الموسيقى؟ لا يمكن التراجع عن هذا الإجراء.",
       "Session Expired – Logged in on Another Device":
           "انتهت الجلسة – تم تسجيل الدخول من جهاز آخر",
-      "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\\n\\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.":
-          "لأسباب أمنية، يسمح @app_name بجلسة نشطة واحدة فقط لكل حساب. يبدو أنك سجلت الدخول من جهاز آخر باستخدام نفس البريد الإلكتروني. لحماية حسابك، قمنا بتسجيل خروجك تلقائيًا من هذا الجهاز.\\n\\nإذا لم تكن أنت، يرجى تسجيل الدخول مرة أخرى. يمكنك تغيير كلمة المرور من شاشة تسجيل الدخول إذا لزم الأمر.",
+      "For security reasons, @app_name allows only one active session per account. It looks like you logged in on another device using the same email. To protect your account, we have automatically logged you out from this device.\n\nIf this wasn’t you, please log in again. You can change your password from the login screen if needed.":
+          "لأسباب أمنية، يسمح @app_name بجلسة نشطة واحدة فقط لكل حساب. يبدو أنك سجلت الدخول من جهاز آخر باستخدام نفس البريد الإلكتروني. لحماية حسابك، قمنا بتسجيل خروجك تلقائيًا من هذا الجهاز.\n\nإذا لم تكن أنت، يرجى تسجيل الدخول مرة أخرى. يمكنك تغيير كلمة المرور من شاشة تسجيل الدخول إذا لزم الأمر.",
       "Your Account Has Been Frozen": "تم تجميد حسابك",
       "Request to Unfreeze My Account": "طلب فك تجميد حسابي",
-      "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\\n\\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\\n\\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\\n\\nThank you for your patience and understanding.":
-          "نأسف، ولكن يبدو أن حسابك قد تم تجميده مؤقتًا. قد يكون هذا بسبب نشاط غير معتاد أو مخالفة للسياسات.\\n\\nلحمايتك ولضمان الوصول المناسب، تم تعليق حسابك. لن تتمكن من استخدام التطبيق حتى يتم حل المشكلة.\\n\\nلفك تجميد حسابك أو للحصول على مزيد من المعلومات، يرجى التواصل مع فريق الدعم على @support_mail. نحن هنا لمساعدتك وسنبذل قصارى جهدنا لمساعدتك في العودة إلى العمل في أسرع وقت ممكن.\\n\\nنشكرك على صبرك وتفهمك.",
+      "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\n\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\n\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\n\nThank you for your patience and understanding.":
+          "نأسف، ولكن يبدو أن حسابك قد تم تجميده مؤقتًا. قد يكون هذا بسبب نشاط غير معتاد أو مخالفة للسياسات.\n\nلحمايتك ولضمان الوصول المناسب، تم تعليق حسابك. لن تتمكن من استخدام التطبيق حتى يتم حل المشكلة.\n\nلفك تجميد حسابك أو للحصول على مزيد من المعلومات، يرجى التواصل مع فريق الدعم على @support_mail. نحن هنا لمساعدتك وسنبذل قصارى جهدنا لمساعدتك في العودة إلى العمل في أسرع وقت ممكن.\n\nنشكرك على صبرك وتفهمك.",
       "Text is rejected because it includes such things:":
           "تم رفض النص لأنه يتضمن أشياء مثل:",
       "Media is rejected because it contains such things:":
@@ -1200,8 +1252,8 @@ class LocalTranslations {
           "لا يمكنك مغادرة البث المباشر أثناء المعركة.",
       "Get Back": "العودة",
       "Exit Live Stream?": "الخروج من البث المباشر؟",
-      "Are you sure you want to leave the live stream?\\nIf the stream has ended, you won't be able to join again.":
-          "هل أنت متأكد أنك تريد مغادرة البث المباشر؟\\nإذا انتهى البث، لن تتمكن من الانضمام مرة أخرى.",
+      "Are you sure you want to leave the live stream?\nIf the stream has ended, you won't be able to join again.":
+          "هل أنت متأكد أنك تريد مغادرة البث المباشر؟\nإذا انتهى البث، لن تتمكن من الانضمام مرة أخرى.",
       "Scan QR Code": "مسح رمز QR",
       "Scan the QR of the profile you want to search.":
           "امسح رمز QR للملف الشخصي الذي تريد البحث عنه.",
@@ -1328,8 +1380,8 @@ class LocalTranslations {
           "يمكنك مراجعة الإعدادات فقط في الوقت الحالي.",
       "This user is not receiving messages right now.":
           "هذا المستخدم لا يستقبل الرسائل حاليًا.",
-      "It looks like you are not\\nconnected to the internet":
-          "يبدو أنك غير\\nمتصل بالإنترنت",
+      "It looks like you are not\nconnected to the internet":
+          "يبدو أنك غير\nمتصل بالإنترنت",
       "Download failed.": "فشل التنزيل.",
       "From": "من",
       "Something went wrong.": "حدث خطأ ما.",
@@ -1369,6 +1421,56 @@ class LocalTranslations {
       "Insufficient balance": "رصيدك غير كافٍ",
       "Realistic": "واقعية",
       "Sent": "أُرسلت",
+      "Email is not valid": "البريد الإلكتروني غير صالح",
+      "No Post": "لا يوجد منشور",
+      "Share Profile": "مشاركة الملف الشخصي",
+      "The host has turned off your Video.": "أوقف المضيف الفيديو الخاص بك.",
+      "The host has turned off your Audio.": "أوقف المضيف الصوت الخاص بك.",
+      "The Co-Host has turned off your Video.":
+          "أوقف المضيف المشارك الفيديو الخاص بك.",
+      "The Co-Host has turned off your Audio.":
+          "أوقف المضيف المشارك الصوت الخاص بك.",
+      "Your Profile is already in use for Dummy Live from admin panel. So you can't start livestreaming now.":
+          "ملفك الشخصي قيد الاستخدام بالفعل في البث الوهمي من لوحة التحكم. لذلك لا يمكنك بدء البث المباشر الآن.",
+      "Failed to copy to clipboard": "تعذّر النسخ إلى الحافظة",
+      "Post not found": "المنشور غير موجود",
+      "Invalid content": "محتوى غير صالح",
+      "Video not found": "الفيديو غير موجود",
+      "Audio extraction failed.": "تعذّر استخراج الصوت.",
+      "No images to upload": "لا توجد صور للرفع",
+      "Color filter failed": "تعذّر تطبيق فلتر الألوان",
+      "Apple sign-in could not be completed":
+          "تعذّر إكمال تسجيل الدخول عبر Apple",
+      "An error occurred. Please try again.":
+          "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "Image saved successfully.": "تم حفظ الصورة بنجاح.",
+      "Url Not found": "الرابط غير موجود",
+      "Capture File not found": "ملف الالتقاط غير موجود",
+      "Something went wrong while joining the room.":
+          "حدث خطأ أثناء الانضمام إلى الغرفة.",
+      "Local View not found": "العرض المحلي غير موجود",
+      "No One Can live": "لا أحد يستطيع البث المباشر",
+      "No users in livestream": "لا يوجد مستخدمون في البث المباشر",
+      "Welcome to Nimiro support. Write your message and we will reply as soon as possible.":
+          "مرحبًا بك في الدعم الفني لنيميرو. اكتب رسالتك وسنرد عليك في أقرب وقت ممكن.",
+      "Shared a Photo": "شارك صورة",
+      "Shared a Video": "شارك فيديو",
+      "Shared a Post": "شارك منشورًا",
+      "🎙️ Sent a voice message": "🎙️ أرسل رسالة صوتية",
+      "Sent a Gift": "أرسل هدية",
+      "Sent a GIF": "أرسل صورة متحركة",
+      "Sent a Story Reply": "أرسل ردًا على قصة",
+      "You: ": "أنت: ",
+      "You sent ": "أنت أرسلت ",
+      "Sent you ": "أرسل لك ",
+      "an Image": "صورة",
+      "a Video": "فيديو",
+      "a Gift": "هدية",
+      "a voice message": "رسالة صوتية",
+      "a GIF": "صورة متحركة",
+      "a Story Reply": "ردًا على قصة",
+      "You sent @username's post": "أنت أرسلت منشور @username",
+      "Sent you @username's post": "أرسل لك منشور @username",
     },
   };
 }

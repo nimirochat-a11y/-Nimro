@@ -454,7 +454,7 @@ class CreateFeedScreenController extends BaseController {
       if (postResponse?.status == true) {
         Post? post = postResponse?.data;
         if (post == null) {
-          failedResponseSnackBar(message: 'Post not found');
+          failedResponseSnackBar(message: LKey.postNotFound.tr);
           return;
         }
         Loggers.success('Post uploaded successfully ✅');
@@ -516,13 +516,13 @@ class CreateFeedScreenController extends BaseController {
   Future<PostModel?> _handleReelUpload(
       PostStoryContent? content, Map<String, dynamic> params) async {
     if (content == null) {
-      return failedResponseSnackBar(message: 'Invalid content');
+      return failedResponseSnackBar(message: LKey.invalidContent.tr);
     }
 
     final String videoPath = content.content ?? '';
     final String extractAudioPath = '${localPath}extract_audio.m4a';
     if (videoPath.isEmpty) {
-      return failedResponseSnackBar(message: 'Video not found');
+      return failedResponseSnackBar(message: LKey.videoNotFound.tr);
     }
     SelectedMusic? selectedMusic = content.sound;
     bool hasAudio = content.hasAudio;
@@ -540,7 +540,7 @@ class CreateFeedScreenController extends BaseController {
 
         if (success == false) {
           deleteFiles([videoPath, extractAudioPath]);
-          return failedResponseSnackBar(message: 'Audio extraction failed.');
+          return failedResponseSnackBar(message: LKey.audioExtractionFailed.tr);
         }
 
         Loggers.success('Audio extracted at: $extractAudioPath');
@@ -648,7 +648,7 @@ class CreateFeedScreenController extends BaseController {
   Future<PostModel?> _handleImageUpload(Map<String, dynamic> params) async {
     if (images.isEmpty) {
       Loggers.warning('No images selected for upload.');
-      return failedResponseSnackBar(message: 'No images to upload');
+      return failedResponseSnackBar(message: LKey.noImagesToUpload.tr);
     }
 
     Loggers.info('Starting image upload...');
@@ -759,7 +759,7 @@ class CreateFeedScreenController extends BaseController {
   Future<PostModel?> _handleVideoUpload(Map<String, dynamic> params) async {
     ImageWithFilter? videoData = video.value;
     if (videoData == null) {
-      return failedResponseSnackBar(message: 'Video not found');
+      return failedResponseSnackBar(message: LKey.videoNotFound.tr);
     }
     Loggers.info('Starting video upload...');
 
@@ -790,7 +790,7 @@ class CreateFeedScreenController extends BaseController {
         finalThumbnailFile = await MediaPickerHelper.shared
             .extractThumbnail(videoPath: finalVideoFile.path);
       } else {
-        return failedResponseSnackBar(message: 'Color filter failed');
+        return failedResponseSnackBar(message: LKey.colorFilterFailed.tr);
       }
     } else {
       finalVideoFile = XFile(inputVideoPath);

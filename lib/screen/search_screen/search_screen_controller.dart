@@ -212,15 +212,15 @@ enum SearchTabs {
   String get title {
     switch (this) {
       case SearchTabs.feed:
-        return LKey.feed;
+        return LKey.feed.tr;
       case SearchTabs.reels:
-        return LKey.reels;
+        return LKey.reels.tr;
       case SearchTabs.users:
-        return LKey.users;
+        return LKey.users.tr;
       case SearchTabs.hashtags:
-        return LKey.hashtags;
+        return LKey.hashtags.tr;
       case SearchTabs.places:
-        return LKey.places;
+        return LKey.places.tr;
     }
   }
 }

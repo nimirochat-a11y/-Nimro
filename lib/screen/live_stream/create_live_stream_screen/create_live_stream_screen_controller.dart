@@ -157,7 +157,7 @@ class CreateLiveStreamScreenController extends BaseController {
     }
 
     if (localView.value == null) {
-      showSnackBar('Local View not found');
+      showSnackBar(LKey.localViewNotFound.tr);
       return;
     }
 
@@ -216,7 +216,8 @@ class CreateLiveStreamScreenController extends BaseController {
           '');
       // print(livestream.toJson());
       stopLoader();
-      Get.to(() => LivestreamHostScreen(hostPreview: hostPreview, livestream: livestream, isHost: true));
+      Get.to(() => LivestreamHostScreen(
+          hostPreview: hostPreview, livestream: livestream, isHost: true));
       print('11111111WOW :::: WOW '
           '');
     } catch (e, stackTrace) {

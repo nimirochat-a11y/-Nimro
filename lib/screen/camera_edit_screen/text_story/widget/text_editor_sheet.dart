@@ -57,10 +57,11 @@ class ConfirmButton extends StatelessWidget {
   final TextEditingController textController;
   final TextWidgetData data;
 
-  const ConfirmButton({super.key,
-    required this.controller,
-    required this.textController,
-    required this.data});
+  const ConfirmButton(
+      {super.key,
+      required this.controller,
+      required this.textController,
+      required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -120,7 +121,7 @@ class CustomStoryTextField extends StatelessWidget {
           maxLines: null,
           decoration: InputDecoration(
             border: InputBorder.none,
-            hintText: LKey.typeSomething,
+            hintText: LKey.typeSomething.tr,
             // hintStyle: TextStyleCustom.outFitMedium500(
             //     fontSize: 25, color: whitePure(context), opacity: 0.5),
             hintStyle: _getTextStyle(

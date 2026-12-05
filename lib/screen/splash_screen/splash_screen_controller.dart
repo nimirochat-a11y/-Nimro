@@ -65,9 +65,12 @@ class SplashScreenController extends BaseController {
       // Arabic and English are bundled with the app. Server language files are
       // intentionally not required for startup or for changing the locale.
       var setting = SessionManager.instance.getSettings();
-      SessionManager.instance.setFallbackLang('ar');
-      if (SessionManager.instance.storage.read(SessionKeys.lang) == null) {
-        SessionManager.instance.setLang('ar');
+      // Do not write a default language on startup. Leaving `lang` unset lets
+      // the dashboard adopt the account's saved language on first sign-in,
+      // while an explicit choice made on this device stays authoritative.
+      if (SessionManager.instance.storage.read(SessionKeys.fallbackLang) ==
+          null) {
+        SessionManager.instance.setFallbackLang('ar');
       }
       await SessionManager.instance
           .setBool(SessionKeys.isLanguageScreenSelect, true);

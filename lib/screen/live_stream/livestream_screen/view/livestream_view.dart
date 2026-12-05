@@ -7,6 +7,7 @@ import 'package:nimiro/common/manager/haptic_manager.dart';
 import 'package:nimiro/common/widget/custom_image.dart';
 import 'package:nimiro/common/widget/full_name_with_blue_tick.dart';
 import 'package:nimiro/common/widget/loader_widget.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/user_model/app_user.dart';
 import 'package:nimiro/model/livestream/livestream.dart';
 import 'package:nimiro/model/livestream/livestream_user_state.dart';
@@ -229,7 +230,8 @@ class LiveStreamUserView extends StatelessWidget {
       LivestreamUserState? state = controller.liveUsersStates.firstWhereOrNull(
           (element) =>
               element.userId == int.parse(streamingView?.streamId ?? ''));
-      AppUser? liveUser = controller.firestoreController.users.firstWhereOrNull((element) =>
+      AppUser? liveUser = controller.firestoreController.users.firstWhereOrNull(
+          (element) =>
               element.userId == int.parse(streamingView?.streamId ?? ''));
 
       return Stack(
@@ -327,8 +329,7 @@ class LiveStreamUserView extends StatelessWidget {
   void _showUserActionSheet(AppUser user, Rx<LivestreamUserState?> state) {
     Get.bottomSheet(
       LiveStreamUserInfoSheet(
-          isAudience: true, liveUser: user,
-          controller: controller),
+          isAudience: true, liveUser: user, controller: controller),
       isScrollControlled: true,
     );
   }
@@ -369,6 +370,6 @@ extension on Widget {
   }
 
   Widget _buildEmptyView() {
-    return const Center(child: Text('No users in livestream'));
+    return Center(child: Text(LKey.noUsersInLivestream.tr));
   }
 }

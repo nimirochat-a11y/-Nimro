@@ -188,14 +188,26 @@ class DashboardScreenController extends BaseController
   }
 
   Future<void> _fetchLanguageFromUser() async {
-    String savedLanguage = SessionManager.instance.getLang();
-    String userLanguage = user?.appLanguage ?? savedLanguage;
-    if (userLanguage != savedLanguage) {
-      SessionManager.instance.setLang(userLanguage);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        RestartWidget.restartApp(Get.context!);
-      });
-    }
+    // A language chosen on this device is authoritative. Only adopt the
+    // account language on a fresh install where the user has not picked one
+    // yet; otherwise a stale server value (for example when the update
+    // request was cut short by the restart) would flip the UI on every
+    // launch.
+    final hasLocalChoice =
+        SessionManager.instance.storage.read(SessionKeys.lang) != null;
+    if (hasLocalChoice) return;
+
+    final userLanguage = user?.appLanguage;
+    if (userLanguage != 'ar' && userLanguage != 'en') return;
+
+    final currentLanguage = SessionManager.instance.getLang();
+    SessionManager.instance.setLang(userLanguage!);
+    if (userLanguage == currentLanguage) return;
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final context = Get.context;
+      if (context != null) RestartWidget.restartApp(context);
+    });
   }
 
   void _subscribeFollowUserIds() async {

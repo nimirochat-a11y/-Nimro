@@ -1,5 +1,7 @@
 import 'package:crisp_chat/crisp_chat.dart' as crisp;
+import 'package:get/get.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/user_model/user_model.dart';
 import 'package:nimiro/utilities/const_res.dart';
 
@@ -20,7 +22,6 @@ class CrispSupportService {
     }
 
     final User? user = SessionManager.instance.getUser();
-    final bool isArabic = SessionManager.instance.getLang() == 'ar';
     final String? nickName = _displayName(user);
 
     final crisp.CrispConfig config = crisp.CrispConfig(
@@ -31,9 +32,7 @@ class CrispSupportService {
       modalPresentationStyle: crisp.ModalPresentationStyle.fullScreen,
       localMessages: [
         crisp.CrispTextContent(
-          isArabic
-              ? 'مرحبًا بك في الدعم الفني لنيميرو. اكتب رسالتك وسنرد عليك في أقرب وقت ممكن.'
-              : 'Welcome to Nimiro support. Write your message and we will reply as soon as possible.',
+          LKey.supportWelcomeMessage.tr,
         ),
       ],
     );

@@ -162,16 +162,26 @@ class MyApp extends StatelessWidget {
       // The root key is only used by GetX routing now; gift animations do
       // not touch it any more.
       navigatorKey: Get.key,
-      builder: (context, child) => Directionality(
-          textDirection: TextDirection.rtl,
-          child: ScrollConfiguration(
-              behavior: MyBehavior(),
-              child: GiftAnimationHost(
-                child: child ?? const SizedBox.shrink(),
-              ))),
+      builder: (context, child) {
+        // Follow the active language instead of forcing RTL app-wide. The
+        // forced RTL made the English UI lay out like Arabic, and it also
+        // hid real direction bugs instead of fixing them.
+        final languageCode = SessionManager.instance.getLang();
+        return Directionality(
+            textDirection:
+                languageCode == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+            child: ScrollConfiguration(
+                behavior: MyBehavior(),
+                child: GiftAnimationHost(
+                  child: child ?? const SizedBox.shrink(),
+                )));
+      },
       translations: Get.find<DynamicTranslations>(),
       locale: Locale(SessionManager.instance.getLang()),
-      fallbackLocale: Locale(SessionManager.instance.getFallbackLang()),
+      // Keep the fallback in the same language as the active locale. A fixed
+      // Arabic fallback rendered Arabic text inside the English UI (and vice
+      // versa) whenever a key was missing.
+      fallbackLocale: Locale(SessionManager.instance.getLang()),
       // FIX(v13): the app's original and only design is the LIGHT theme. The
       // dark theme added by the "theme redesign" has been removed from
       // ThemeRes entirely, so the app renders light regardless of the device

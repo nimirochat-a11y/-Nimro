@@ -25,6 +25,7 @@ import 'package:nimiro/common/service/utils/params.dart';
 import 'package:nimiro/common/service/utils/web_service.dart';
 import 'package:nimiro/utilities/const_res.dart';
 import 'package:nimiro/common/widget/confirmation_dialog.dart';
+import 'package:nimiro/languages/dynamic_translations.dart';
 import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/chat/chat_thread.dart';
 import 'package:nimiro/model/chat/message_data.dart';
@@ -343,28 +344,42 @@ class ChatScreenController extends BlockUserController
     pushNotificationToUser(message);
   }
 
+  /// Looks [key] up in [language] when it is one of the bundled languages.
+  String _textInLanguage(String key, String? language) {
+    if (language == 'ar' || language == 'en') {
+      final translation = Get.find<DynamicTranslations>().keys[language]?[key];
+      if (translation != null && translation.isNotEmpty) return translation;
+    }
+    return key.tr;
+  }
+
+  /// Looks [key] up in the recipient's app language so a chat notification
+  /// follows the person receiving it instead of always being English.
+  String _notificationText(String key) =>
+      _textInLanguage(key, otherUser?.appLanguage);
+
   void pushNotificationToUser(MessageData message) {
     if (otherUser?.notifyChat == 0) return;
     String bodyMessage = '';
     switch (message.messageType) {
       case MessageType.image:
         bodyMessage =
-            'Shared a Photo${(message.textMessage ?? '').isNotEmpty ? ': ${message.textMessage}' : ""}';
+            '${_notificationText(LKey.sharedAPhoto)}${(message.textMessage ?? '').isNotEmpty ? ': ${message.textMessage}' : ""}';
       case MessageType.video:
         bodyMessage =
-            'Shared a Video${(message.textMessage ?? '').isNotEmpty ? ': ${message.textMessage}' : ""}';
+            '${_notificationText(LKey.sharedAVideo)}${(message.textMessage ?? '').isNotEmpty ? ': ${message.textMessage}' : ""}';
       case MessageType.post:
-        bodyMessage = 'Shared a Post';
+        bodyMessage = _notificationText(LKey.sharedAPost);
       case MessageType.audio:
-        bodyMessage = '🎙️ Sent a voice message';
+        bodyMessage = _notificationText(LKey.sentAVoiceMessage);
       case MessageType.text:
         bodyMessage = message.textMessage ?? '';
       case MessageType.gift:
-        bodyMessage = 'Sent a Gift';
+        bodyMessage = _notificationText(LKey.sentAGift);
       case MessageType.gif:
-        bodyMessage = 'Sent a GIF';
+        bodyMessage = _notificationText(LKey.sentAGIF);
       case MessageType.storyReply:
-        bodyMessage = 'Sent a Story Reply';
+        bodyMessage = _notificationText(LKey.sentAStoryReply);
       case null:
         bodyMessage = '';
     }
@@ -379,26 +394,36 @@ class ChatScreenController extends BlockUserController
 
   String getLastMessage(MessageType type, MessageData message,
       {bool isSender = true}) {
-    String prefix = isSender ? "You: " : "";
-    String sentPrefix = isSender ? "You sent " : "Sent you ";
+    // The sender's copy uses the sender's language, while the receiver's copy
+    // uses the receiver's app language, so each side reads its own language.
+    final language = isSender
+        ? SessionManager.instance.getLang()
+        : otherUser?.appLanguage ?? SessionManager.instance.getLang();
+    String t(String key) => _textInLanguage(key, language);
+
+    final prefix = isSender ? t(LKey.chatYouPrefix) : '';
+    final sentPrefix =
+        t(isSender ? LKey.chatYouSentPrefix : LKey.chatSentYouPrefix);
     switch (type) {
       case MessageType.text:
         return "$prefix${message.textMessage ?? ''}";
       case MessageType.image:
-        return '${sentPrefix}an Image';
+        return '$sentPrefix${t(LKey.chatAnImage)}';
       case MessageType.video:
-        return '${sentPrefix}a Video';
+        return '$sentPrefix${t(LKey.chatAVideo)}';
       case MessageType.gift:
-        return '${sentPrefix}a Gift';
+        return '$sentPrefix${t(LKey.chatAGift)}';
       case MessageType.audio:
-        return '${sentPrefix}a voice message';
+        return '$sentPrefix${t(LKey.chatAVoiceMessage)}';
       case MessageType.gif:
-        return '${sentPrefix}a GIF';
+        return '$sentPrefix${t(LKey.chatAGIF)}';
       case MessageType.post:
         Post post = Post.fromJson(jsonDecode(message.postMessage ?? ''));
-        return '$sentPrefix@${post.user?.username ?? ''}\'s post';
+        final template =
+            t(isSender ? LKey.chatPostMessage : LKey.chatPostMessageReceived);
+        return template.replaceAll('@username', post.user?.username ?? '');
       case MessageType.storyReply:
-        return '${sentPrefix}a Story Reply';
+        return '$sentPrefix${t(LKey.chatAStoryReply)}';
     }
   }
 

@@ -7,6 +7,7 @@ import 'package:nimiro/common/manager/logger.dart';
 import 'package:nimiro/common/manager/screenshot_manager.dart';
 import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/common/manager/share_manager.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/user_model/user_model.dart';
 
 class QrCodeScreenController extends BaseController {
@@ -18,7 +19,8 @@ class QrCodeScreenController extends BaseController {
   onInit() {
     super.onInit();
 
-    shareLink.value = ShareManager.shared.getLink(key: ShareKeys.user, value: myUser?.id ?? 0);
+    shareLink.value = ShareManager.shared
+        .getLink(key: ShareKeys.user, value: myUser?.id ?? 0);
   }
 
   /// Save screenshot to gallery
@@ -31,7 +33,7 @@ class QrCodeScreenController extends BaseController {
     if (type == 'save') {
       try {
         await Gal.putImage(image.path);
-        showSnackBar('Image saved successfully.');
+        showSnackBar(LKey.imageSavedSuccessfully.tr);
         Loggers.success('✅ Image saved at: ');
       } on GalException catch (e) {
         Loggers.error('❌ Failed to save image.$e');
@@ -48,7 +50,10 @@ class QrCodeScreenController extends BaseController {
     final box = context.findRenderObject() as RenderBox?;
     final origin = box!.localToGlobal(Offset.zero) & box.size;
 
-    final params = ShareParams(files: [XFile(path)], title: myUser?.fullname ?? '', sharePositionOrigin: origin);
+    final params = ShareParams(
+        files: [XFile(path)],
+        title: myUser?.fullname ?? '',
+        sharePositionOrigin: origin);
     try {
       final result = await SharePlus.instance.share(params);
       if (result.status == ShareResultStatus.success) {

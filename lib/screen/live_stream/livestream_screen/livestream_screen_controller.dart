@@ -268,7 +268,7 @@ class LivestreamScreenController extends BaseController {
       return result;
     } catch (e) {
       Loggers.error('Error in loginRoom: $e');
-      showSnackBar('Something went wrong while joining the room.');
+      showSnackBar(LKey.joinRoomFailed.tr);
       rethrow;
     }
   }
@@ -769,7 +769,7 @@ class LivestreamScreenController extends BaseController {
 
   void toggleMic(LivestreamUserState? state) async {
     if (state?.audioStatus == VideoAudioStatus.offByHost) {
-      return showSnackBar(LKey.theHostHasTurnedOffYourAudio);
+      return showSnackBar(LKey.theHostHasTurnedOffYourAudio.tr);
     }
 
     bool isAudioOn = state?.audioStatus == VideoAudioStatus.on;
@@ -1124,7 +1124,7 @@ class LivestreamScreenController extends BaseController {
 
   void coHostVideoToggle(LivestreamUserState state) {
     if (state.videoStatus == VideoAudioStatus.offByMe) {
-      return showSnackBar(LKey.theCoHostHasTurnedOffTheirVideo);
+      return showSnackBar(LKey.theCoHostHasTurnedOffTheirVideo.tr);
     }
 
     updateUserStateToFirestore(state.userId,
@@ -1135,7 +1135,7 @@ class LivestreamScreenController extends BaseController {
 
   void coHostAudioToggle(LivestreamUserState state) {
     if (state.audioStatus == VideoAudioStatus.offByMe) {
-      return showSnackBar(LKey.theCoHostHasTurnedOffTheirAudio);
+      return showSnackBar(LKey.theCoHostHasTurnedOffTheirAudio.tr);
     }
 
     updateUserStateToFirestore(state.userId,

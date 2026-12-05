@@ -59,7 +59,8 @@ class _ScanQrCodeScreenState extends State<ScanQrCodeScreen> {
                           fetchDetailFromUrl(
                               result.barcodes.first.rawValue ?? '');
                         } else {
-                          BaseController.share.showSnackBar('Url Not found');
+                          BaseController.share
+                              .showSnackBar(LKey.urlNotFound.tr);
                         }
                       },
                     )),

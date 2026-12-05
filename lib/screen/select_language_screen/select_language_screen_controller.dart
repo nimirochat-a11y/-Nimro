@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:get/get.dart';
@@ -48,8 +49,18 @@ class SelectLanguageScreenController extends BaseController {
 
   void initLanguage() {
     languages.assignAll([
-      Language(id: 1, code: 'ar', title: 'Arabic', localizedTitle: 'العربية', status: 1),
-      Language(id: 2, code: 'en', title: 'English', localizedTitle: 'English', status: 1),
+      Language(
+          id: 1,
+          code: 'ar',
+          title: 'Arabic',
+          localizedTitle: 'العربية',
+          status: 1),
+      Language(
+          id: 2,
+          code: 'en',
+          title: 'English',
+          localizedTitle: 'English',
+          status: 1),
     ]);
     selectedLanguage.value = languages.firstWhereOrNull(
       (element) => element.code == SessionManager.instance.getLang(),
@@ -57,8 +68,19 @@ class SelectLanguageScreenController extends BaseController {
   }
 
   void onLanguageChange(Language? value) {
+    _changeLanguage(value);
+  }
+
+  void _changeLanguage(Language? value) {
+    final code = value?.code ?? 'en';
     selectedLanguage.value = value;
-    SessionManager.instance.setLang(value?.code ?? 'en');
-    RestartWidget.restartApp(Get.context!);
+    // Save locally first so the choice is authoritative even if the network
+    // is unavailable. The server copy is best-effort and must never delay the
+    // restart, otherwise a slow connection leaves the language screen frozen.
+    SessionManager.instance.setLang(code);
+    unawaited(SessionManager.instance.syncLanguageToServer(code));
+
+    final context = Get.context;
+    if (context != null) RestartWidget.restartApp(context);
   }
 }

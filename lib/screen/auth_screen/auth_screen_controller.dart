@@ -196,7 +196,7 @@ class AuthScreenController extends BaseController {
     } catch (e) {
       Loggers.error(e);
       stopLoader();
-      showSnackBar('Apple sign-in could not be completed');
+      showSnackBar(LKey.appleSignInCouldNotComplete.tr);
     }
   }
 
@@ -391,7 +391,7 @@ class AuthScreenController extends BaseController {
       showSnackBar(LKey.resetPasswordLinkSent.tr);
     } on FirebaseAuthException catch (e) {
       stopLoader();
-      showSnackBar(e.message ?? "An error occurred. Please try again.");
+      showSnackBar(e.message ?? LKey.genericErrorTryAgain.tr);
     }
   }
 

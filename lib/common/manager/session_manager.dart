@@ -149,8 +149,22 @@ class SessionManager {
 
   void setLang(String langCode) {
     storage.write(SessionKeys.lang, langCode);
-    if (isLogin()) {
-      UserService.instance.updateUserDetails(appLanguage: langCode);
+    // Keep the fallback aligned with the chosen language so a missing key can
+    // never render the other language's text.
+    storage.write(SessionKeys.fallbackLang, langCode);
+  }
+
+  /// Pushes the locally selected language to the account without making the
+  /// UI depend on the request finishing. The local choice stays authoritative,
+  /// so a cancelled request can never flip the UI language on a later launch.
+  Future<void> syncLanguageToServer(String langCode) async {
+    if (!isLogin()) return;
+    try {
+      await UserService.instance
+          .updateUserDetails(appLanguage: langCode)
+          .timeout(const Duration(seconds: 8));
+    } catch (_) {
+      // The local choice is already saved and stays authoritative.
     }
   }
 

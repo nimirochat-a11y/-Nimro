@@ -344,7 +344,7 @@ class CameraScreenController extends BaseController
       } else {
         final String? videoPath = await RetrytechPlugin.shared.stopRecording;
         if (videoPath == null) {
-          return showSnackBar('Capture File not found');
+          return showSnackBar(LKey.captureFileNotFound.tr);
         }
         file = XFile(videoPath);
       }

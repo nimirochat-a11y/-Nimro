@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:keyboard_avoider/keyboard_avoider.dart';
+import 'package:nimiro/languages/languages_keys.dart';
 import 'package:nimiro/model/livestream/livestream.dart';
 import 'package:nimiro/screen/live_stream/livestream_screen/host/widget/live_stream_host_top_view.dart';
 import 'package:nimiro/screen/live_stream/livestream_screen/livestream_screen_controller.dart';
@@ -44,7 +45,7 @@ class LivestreamHostScreen extends StatelessWidget {
               () {
                 switch (controller.liveData.value.type) {
                   case null:
-                    return const Center(child: Text('No One Can live'));
+                    return Center(child: Text(LKey.noOneCanLive.tr));
                   case LivestreamType.livestream:
                     return LivestreamView(
                         streamViews: controller.streamViews,

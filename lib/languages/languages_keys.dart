@@ -423,9 +423,9 @@ class LKey {
   static const String freezeDescription =
       "We're sorry, but it looks like your account has been temporarily frozen. This might be due to unusual activity or a policy-related concern.\n\nFor your security and to ensure proper access, your account has been placed on hold. You won’t be able to use the app until the issue is resolved.\n\nTo unfreeze your account or to get more information, please reach out to our support team at @support_mail. We’re here to assist you and will do our best to help you get back up and running as quickly as possible.\n\nThank you for your patience and understanding.";
   static const String textRejectedAndContainsSuchThings =
-      "Text is rejected because it includes such things: ";
+      "Text is rejected because it includes such things:";
   static const String mediaRejectedAndContainsSuchThings =
-      "Media is rejected because it contains such things: ";
+      "Media is rejected because it contains such things:";
   static const String restrictUserRequests = "Restrict users requests to join.";
   static const String endStreamTitle = "End This Stream!";
   static const String endStreamMessage =
@@ -484,7 +484,7 @@ class LKey {
   static const String getBack = "Get Back";
   static const String exitLiveStreamTitle = "Exit Live Stream?";
   static const String exitLiveStreamDescription =
-      "Are you sure you want to leave the live stream?\nIf the stream has ended, you won't be able to join again. ";
+      "Are you sure you want to leave the live stream?\nIf the stream has ended, you won't be able to join again.";
   static const String scanQrCode = "Scan QR Code";
   static const String scanQrProfileSearch =
       "Scan the QR of the profile you want to search.";
@@ -677,4 +677,69 @@ class LKey {
   static const String insufficientFunds = "Insufficient balance";
   static const String realisticTab = "Realistic";
   static const String giftSentPrefix = "Sent";
+
+  // Settings screen subtitles.
+  static const String coinWalletSubtitle = "Manage your balance and purchases";
+  static const String savedPostsSubtitle = "View posts you have saved";
+  static const String blockedUsersSubtitle = "Manage your blocked users list";
+  static const String languagesSubtitle = "Choose your preferred language";
+  static const String whoCanSeePostsSubtitle = "Control who can see your posts";
+  static const String showMyFollowingsSubtitle =
+      "Allow others to see who you follow";
+  static const String showChatBtnSubtitle =
+      "Show the chat button on your profile";
+  static const String notificationsSubtitle =
+      "Manage your alerts and preferences";
+  static const String termsOfUseSubtitle = "Read the app's terms of use";
+  static const String privacyPolicySubtitle =
+      "Learn how your data is protected";
+  static const String logOutSubtitle = "Sign out of your current account";
+  static const String deleteAccountSubtitle =
+      "All your data will be permanently deleted";
+
+  // User-visible messages that used to be hard-coded in English.
+  static const String failedToCopyToClipboard = "Failed to copy to clipboard";
+  static const String postNotFound = "Post not found";
+  static const String invalidContent = "Invalid content";
+  static const String videoNotFound = "Video not found";
+  static const String audioExtractionFailed = "Audio extraction failed.";
+  static const String noImagesToUpload = "No images to upload";
+  static const String colorFilterFailed = "Color filter failed";
+  static const String appleSignInCouldNotComplete =
+      "Apple sign-in could not be completed";
+  static const String genericErrorTryAgain =
+      "An error occurred. Please try again.";
+  static const String imageSavedSuccessfully = "Image saved successfully.";
+  static const String urlNotFound = "Url Not found";
+  static const String captureFileNotFound = "Capture File not found";
+  static const String joinRoomFailed =
+      "Something went wrong while joining the room.";
+  static const String localViewNotFound = "Local View not found";
+  static const String noOneCanLive = "No One Can live";
+  static const String noUsersInLivestream = "No users in livestream";
+  static const String supportWelcomeMessage =
+      "Welcome to Nimiro support. Write your message and we will reply as soon as possible.";
+
+  // Chat push-notification bodies.
+  static const String sharedAPhoto = "Shared a Photo";
+  static const String sharedAVideo = "Shared a Video";
+  static const String sharedAPost = "Shared a Post";
+  static const String sentAVoiceMessage = "🎙️ Sent a voice message";
+  static const String sentAGift = "Sent a Gift";
+  static const String sentAGIF = "Sent a GIF";
+  static const String sentAStoryReply = "Sent a Story Reply";
+
+  // Chat conversation previews. These are generated per owner so each side
+  // reads the preview in its own language.
+  static const String chatYouPrefix = "You: ";
+  static const String chatYouSentPrefix = "You sent ";
+  static const String chatSentYouPrefix = "Sent you ";
+  static const String chatAnImage = "an Image";
+  static const String chatAVideo = "a Video";
+  static const String chatAGift = "a Gift";
+  static const String chatAVoiceMessage = "a voice message";
+  static const String chatAGIF = "a GIF";
+  static const String chatAStoryReply = "a Story Reply";
+  static const String chatPostMessage = "You sent @username's post";
+  static const String chatPostMessageReceived = "Sent you @username's post";
 }

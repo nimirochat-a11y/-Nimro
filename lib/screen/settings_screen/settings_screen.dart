@@ -44,8 +44,8 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   SettingsTile(
                     icon: Icons.account_balance_wallet_rounded,
-                    title: LKey.coinWallet,
-                    subtitle: 'Manage your balance and purchases',
+                    title: LKey.coinWallet.tr,
+                    subtitle: LKey.coinWalletSubtitle.tr,
                     onTap: () {
                       Get.to(() => const CoinWalletScreen());
                     },
@@ -58,24 +58,24 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   SettingsTile(
                     icon: Icons.bookmark_rounded,
-                    title: LKey.savedPosts,
-                    subtitle: 'View posts you have saved',
+                    title: LKey.savedPosts.tr,
+                    subtitle: LKey.savedPostsSubtitle.tr,
                     onTap: () {
                       Get.to(() => const SavedPostScreen());
                     },
                   ),
                   SettingsTile(
                     icon: Icons.block_rounded,
-                    title: LKey.blockedUsers,
-                    subtitle: 'Manage your blocked users list',
+                    title: LKey.blockedUsers.tr,
+                    subtitle: LKey.blockedUsersSubtitle.tr,
                     onTap: () {
                       Get.to(() => const BlockedUserScreen());
                     },
                   ),
                   SettingsTile(
                     icon: Icons.translate_rounded,
-                    title: LKey.languages,
-                    subtitle: 'Choose your preferred language',
+                    title: LKey.languages.tr,
+                    subtitle: LKey.languagesSubtitle.tr,
                     onTap: () {
                       Get.to(() => const SelectLanguageScreen(
                           languageNavigationType:
@@ -91,8 +91,8 @@ class SettingsScreen extends StatelessWidget {
                   Obx(
                     () => SettingsTile(
                       icon: Icons.groups_rounded,
-                      title: LKey.whoCanSeePosts,
-                      subtitle: 'Control who can see your posts',
+                      title: LKey.whoCanSeePosts.tr,
+                      subtitle: LKey.whoCanSeePostsSubtitle.tr,
                       trailing: CustomDropDownBtn<WhoCanSeePost>(
                         items: WhoCanSeePost.values,
                         onChanged: controller.isUpdateApiCalled.value
@@ -108,8 +108,8 @@ class SettingsScreen extends StatelessWidget {
                   Obx(
                     () => SettingsTile(
                       icon: Icons.person_rounded,
-                      title: LKey.showMyFollowings,
-                      subtitle: 'Allow others to see who you follow',
+                      title: LKey.showMyFollowings.tr,
+                      subtitle: LKey.showMyFollowingsSubtitle.tr,
                       trailing: CustomToggle(
                         isOn:
                             (controller.myUser.value?.showMyFollowing == 1).obs,
@@ -123,8 +123,8 @@ class SettingsScreen extends StatelessWidget {
                   Obx(
                     () => SettingsTile(
                       icon: Icons.chat_bubble_rounded,
-                      title: LKey.showChatBtn,
-                      subtitle: 'Show the chat button on your profile',
+                      title: LKey.showChatBtn.tr,
+                      subtitle: LKey.showChatBtnSubtitle.tr,
                       trailing: CustomToggle(
                         isOn:
                             (controller.myUser.value?.receiveMessage == 1).obs,
@@ -143,8 +143,8 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   SettingsTile(
                     icon: Icons.notifications_rounded,
-                    title: LKey.notifications,
-                    subtitle: 'Manage your alerts and preferences',
+                    title: LKey.notifications.tr,
+                    subtitle: LKey.notificationsSubtitle.tr,
                     onTap: () {
                       Get.to(() => const NotificationsPage());
                     },
@@ -157,14 +157,14 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   SettingsTile(
                     icon: Icons.support_agent_rounded,
-                    title: LKey.support,
-                    subtitle: LKey.supportSubtitle,
+                    title: LKey.support.tr,
+                    subtitle: LKey.supportSubtitle.tr,
                     onTap: controller.onSupport,
                   ),
                   SettingsTile(
                     icon: Icons.description_rounded,
-                    title: LKey.termsOfUse,
-                    subtitle: "Read the app's terms of use",
+                    title: LKey.termsOfUse.tr,
+                    subtitle: LKey.termsOfUseSubtitle.tr,
                     onTap: () {
                       Get.to(() => const TermAndPrivacyScreen(
                           type: TermAndPrivacyType.termAndCondition));
@@ -172,8 +172,8 @@ class SettingsScreen extends StatelessWidget {
                   ),
                   SettingsTile(
                     icon: Icons.shield_rounded,
-                    title: LKey.privacyPolicy,
-                    subtitle: 'Learn how your data is protected',
+                    title: LKey.privacyPolicy.tr,
+                    subtitle: LKey.privacyPolicySubtitle.tr,
                     onTap: () {
                       Get.to(() => const TermAndPrivacyScreen(
                           type: TermAndPrivacyType.privacyPolicy));
@@ -188,16 +188,16 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   SettingsTile(
                     icon: Icons.logout_rounded,
-                    title: LKey.logOut,
-                    subtitle: 'Sign out of your current account',
+                    title: LKey.logOut.tr,
+                    subtitle: LKey.logOutSubtitle.tr,
                     onTap: controller.onLogout,
                     isDestructive: true,
                     trailing: const SizedBox(),
                   ),
                   SettingsTile(
                     icon: Icons.delete_rounded,
-                    title: LKey.deleteAccount,
-                    subtitle: 'All your data will be permanently deleted',
+                    title: LKey.deleteAccount.tr,
+                    subtitle: LKey.deleteAccountSubtitle.tr,
                     onTap: controller.onDeleteAccount,
                     isDestructive: true,
                     trailing: const SizedBox(),
