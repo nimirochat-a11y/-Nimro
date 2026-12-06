@@ -1,4 +1,8 @@
 class FontRes {
+  /// Arabic-capable fallback used whenever a glyph is missing from the
+  /// Outfit/Unbounded families (which cover Latin only).
+  static const List<String> arabicFallback = <String>['Cairo'];
+
   static const String outFitBlack900 = 'Black';
   static const String outFitExtraBold800 = 'ExtraBold';
   static const String outFitBold700 = 'Bold';

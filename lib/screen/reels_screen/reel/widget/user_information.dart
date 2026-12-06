@@ -351,6 +351,8 @@ class _UserDescriptionState extends State<UserDescription> {
                             style: textStyle?.copyWith(
                               color: whitePure(context).withValues(alpha: .8),
                               fontFamily: FontRes.outFitMedium500,
+                              fontWeight: FontWeight.w500,
+                              fontFamilyFallback: FontRes.arabicFallback,
                               fontSize: 15,
                             ),
                             recognizer: TapGestureRecognizer()
@@ -370,6 +372,8 @@ class _UserDescriptionState extends State<UserDescription> {
                         style: textStyle?.copyWith(
                             color: whitePure(context).withValues(alpha: .8),
                             fontFamily: FontRes.outFitMedium500,
+                            fontWeight: FontWeight.w500,
+                            fontFamilyFallback: FontRes.arabicFallback,
                             fontSize: 15),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {

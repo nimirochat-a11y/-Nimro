@@ -250,6 +250,8 @@ class ChatPostText extends StatelessWidget {
                     style: textStyle?.copyWith(
                       color: themeAccentSolid(context),
                       fontFamily: FontRes.outFitMedium500,
+                      fontWeight: FontWeight.w500,
+                      fontFamilyFallback: FontRes.arabicFallback,
                       fontSize: 15,
                     ),
                   )),
@@ -261,6 +263,8 @@ class ChatPostText extends StatelessWidget {
                 style: textStyle?.copyWith(
                   color: blueFollow(context),
                   fontFamily: FontRes.outFitMedium500,
+                  fontWeight: FontWeight.w500,
+                  fontFamilyFallback: FontRes.arabicFallback,
                   fontSize: 15,
                 ),
               );

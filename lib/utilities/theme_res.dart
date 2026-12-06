@@ -31,6 +31,7 @@ class ThemeRes {
           foregroundColor: ColorRes.textDarkGrey,
           iconTheme: IconThemeData(color: ColorRes.textDarkGrey)),
       fontFamily: FontRes.outFitRegular400,
+      fontFamilyFallback: FontRes.arabicFallback,
       bottomSheetTheme:
           const BottomSheetThemeData(backgroundColor: ColorRes.whitePure),
       sliderTheme: const SliderThemeData(
@@ -73,11 +74,13 @@ Color whitePure(BuildContext context) {
 }
 
 Color textDarkGrey(BuildContext context) {
-  return Theme.of(context).textTheme.titleMedium?.color ?? ColorRes.textDarkGrey;
+  return Theme.of(context).textTheme.titleMedium?.color ??
+      ColorRes.textDarkGrey;
 }
 
 Color textLightGrey(BuildContext context) {
-  return Theme.of(context).textTheme.titleSmall?.color ?? ColorRes.textLightGrey;
+  return Theme.of(context).textTheme.titleSmall?.color ??
+      ColorRes.textLightGrey;
 }
 
 Color bgGrey(BuildContext context) {
@@ -85,7 +88,8 @@ Color bgGrey(BuildContext context) {
 }
 
 Color themeAccentSolid(BuildContext context) {
-  return Theme.of(context).textTheme.labelSmall?.color ?? ColorRes.themeAccentSolid;
+  return Theme.of(context).textTheme.labelSmall?.color ??
+      ColorRes.themeAccentSolid;
 }
 
 Color disableGrey(BuildContext context) {

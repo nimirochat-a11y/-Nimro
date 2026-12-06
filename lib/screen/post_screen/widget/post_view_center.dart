@@ -135,6 +135,8 @@ class _PostTextViewState extends State<PostTextView> {
                           color: widget.hashtagTextColor ??
                               themeAccentSolid(context),
                           fontFamily: FontRes.outFitMedium500,
+                          fontWeight: FontWeight.w500,
+                          fontFamilyFallback: FontRes.arabicFallback,
                           fontSize: 15,
                         ),
                         recognizer: TapGestureRecognizer()
@@ -151,6 +153,8 @@ class _PostTextViewState extends State<PostTextView> {
                         style: textStyle?.copyWith(
                           color: themeAccentSolid(context),
                           fontFamily: FontRes.outFitMedium500,
+                          fontWeight: FontWeight.w500,
+                          fontFamilyFallback: FontRes.arabicFallback,
                           fontSize: 15,
                         ),
                         recognizer: TapGestureRecognizer()
@@ -166,6 +170,8 @@ class _PostTextViewState extends State<PostTextView> {
                     style: textStyle?.copyWith(
                       color: widget.mentionTextColor ?? blueFollow(context),
                       fontFamily: FontRes.outFitMedium500,
+                      fontWeight: FontWeight.w500,
+                      fontFamilyFallback: FontRes.arabicFallback,
                       fontSize: 15,
                     ),
                     recognizer: TapGestureRecognizer()

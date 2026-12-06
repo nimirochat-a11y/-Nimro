@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.1.84+4094
+version: 1.1.85+4095
 
 environment:
   sdk: ^3.5.4
@@ -179,6 +179,7 @@ flutter:
     - assets/gifts/svga/
     - assets/gifts/images/
     - assets/gifts/hero/
+    - assets/fonts/OFL-Cairo.txt
     - android/app/src/main/res/mipmap-hdpi/
     - ios/Runner/Assets.xcassets/AppIcon.appiconset/
 
@@ -262,6 +263,27 @@ flutter:
       fonts:
         - asset: assets/fonts/Unbounded-SemiBold.ttf
           weight: 600
+    # Arabic fallback. Outfit/Unbounded have no Arabic glyphs, so Android used
+    # to fall back to the bare system font. Cairo covers Arabic + Latin and is
+    # registered for every weight so bold Arabic text keeps its weight.
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/Cairo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Cairo-Black.ttf
+          weight: 900
 
 sentry:
   upload_debug_symbols: true
