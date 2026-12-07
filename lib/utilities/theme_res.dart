@@ -14,7 +14,9 @@ import 'package:nimiro/utilities/font_res.dart';
 class ThemeRes {
   /// Theme light mode
 
-  static ThemeData lightTheme(BuildContext context) {
+  static ThemeData lightTheme(BuildContext context,
+      {String languageCode = 'ar'}) {
+    final isArabic = languageCode == 'ar';
     return ThemeData(
       scaffoldBackgroundColor: ColorRes.whitePure,
       colorScheme: const ColorScheme.light(
@@ -30,7 +32,7 @@ class ThemeRes {
           backgroundColor: ColorRes.bgLightGrey,
           foregroundColor: ColorRes.textDarkGrey,
           iconTheme: IconThemeData(color: ColorRes.textDarkGrey)),
-      fontFamily: FontRes.outFitRegular400,
+      fontFamily: isArabic ? FontRes.cairo : FontRes.outFitRegular400,
       fontFamilyFallback: FontRes.arabicFallback,
       bottomSheetTheme:
           const BottomSheetThemeData(backgroundColor: ColorRes.whitePure),

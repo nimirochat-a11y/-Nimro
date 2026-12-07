@@ -24,7 +24,6 @@ import 'package:nimiro/screen/post_screen/widget/url_card.dart';
 import 'package:nimiro/screen/reels_screen/reels_screen.dart';
 import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/utilities/asset_res.dart';
-import 'package:nimiro/utilities/font_res.dart';
 import 'package:nimiro/utilities/text_style_custom.dart';
 import 'package:nimiro/utilities/theme_res.dart';
 
@@ -134,10 +133,6 @@ class _PostTextViewState extends State<PostTextView> {
                         style: textStyle?.copyWith(
                           color: widget.hashtagTextColor ??
                               themeAccentSolid(context),
-                          fontFamily: FontRes.outFitMedium500,
-                          fontWeight: FontWeight.w500,
-                          fontFamilyFallback: FontRes.arabicFallback,
-                          fontSize: 15,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () {
@@ -152,10 +147,6 @@ class _PostTextViewState extends State<PostTextView> {
                         text: text,
                         style: textStyle?.copyWith(
                           color: themeAccentSolid(context),
-                          fontFamily: FontRes.outFitMedium500,
-                          fontWeight: FontWeight.w500,
-                          fontFamilyFallback: FontRes.arabicFallback,
-                          fontSize: 15,
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
@@ -169,10 +160,6 @@ class _PostTextViewState extends State<PostTextView> {
                     text: text,
                     style: textStyle?.copyWith(
                       color: widget.mentionTextColor ?? blueFollow(context),
-                      fontFamily: FontRes.outFitMedium500,
-                      fontWeight: FontWeight.w500,
-                      fontFamilyFallback: FontRes.arabicFallback,
-                      fontSize: 15,
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap = () async {

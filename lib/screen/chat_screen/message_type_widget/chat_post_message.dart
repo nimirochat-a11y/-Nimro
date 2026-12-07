@@ -17,7 +17,6 @@ import 'package:nimiro/screen/chat_screen/widget/chat_center_message_view.dart';
 import 'package:nimiro/screen/post_screen/widget/post_view_center.dart';
 import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/utilities/asset_res.dart';
-import 'package:nimiro/utilities/font_res.dart';
 import 'package:nimiro/utilities/text_style_custom.dart';
 import 'package:nimiro/utilities/theme_res.dart';
 
@@ -249,10 +248,6 @@ class ChatPostText extends StatelessWidget {
                     text: text,
                     style: textStyle?.copyWith(
                       color: themeAccentSolid(context),
-                      fontFamily: FontRes.outFitMedium500,
-                      fontWeight: FontWeight.w500,
-                      fontFamilyFallback: FontRes.arabicFallback,
-                      fontSize: 15,
                     ),
                   )),
           Annotation(
@@ -262,10 +257,6 @@ class ChatPostText extends StatelessWidget {
                 text: text,
                 style: textStyle?.copyWith(
                   color: blueFollow(context),
-                  fontFamily: FontRes.outFitMedium500,
-                  fontWeight: FontWeight.w500,
-                  fontFamilyFallback: FontRes.arabicFallback,
-                  fontSize: 15,
                 ),
               );
             },

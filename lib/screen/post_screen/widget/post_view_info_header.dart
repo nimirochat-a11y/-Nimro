@@ -40,6 +40,8 @@ class PostViewInfoHeader extends StatelessWidget {
     }
 
     User? user = profileController.user;
+    final metaStyle = TextStyleCustom.outFitMedium500(
+        color: textDarkGrey(context), fontSize: 13);
 
     return Row(
       children: [
@@ -50,14 +52,13 @@ class PostViewInfoHeader extends StatelessWidget {
             children: [
               FullNameWithBlueTick(
                 username: user?.fullname,
-                fontSize: 12,
                 iconSize: 18,
                 isVerify: user?.isVerify,
+                style: metaStyle,
                 child: Text(
                     '${post.createdAt?.timeAgo ?? ''} '
                     '${(post.isPinned == 1 && shouldShowPinOption && post.userId == SessionManager.instance.getUserID()) ? AppRes.postPinIcon : ''}',
-                    style: TextStyleCustom.outFitLight300(
-                        color: textLightGrey(context), fontSize: 12)),
+                    style: metaStyle),
                 onTap: () {
                   NavigationService.shared.openProfileScreen(user);
                 },

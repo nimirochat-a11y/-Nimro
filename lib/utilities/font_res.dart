@@ -1,7 +1,11 @@
 class FontRes {
+  /// Cairo covers Arabic + Latin, so it is the primary family for the Arabic
+  /// UI and the fallback for Arabic glyphs inside the English UI.
+  static const String cairo = 'Cairo';
+
   /// Arabic-capable fallback used whenever a glyph is missing from the
   /// Outfit/Unbounded families (which cover Latin only).
-  static const List<String> arabicFallback = <String>['Cairo'];
+  static const List<String> arabicFallback = <String>[cairo];
 
   static const String outFitBlack900 = 'Black';
   static const String outFitExtraBold800 = 'ExtraBold';

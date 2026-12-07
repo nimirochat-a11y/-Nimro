@@ -37,6 +37,8 @@ class CommentCard extends StatelessWidget {
     if (comment == null) {
       return const SizedBox();
     }
+    final metaStyle = TextStyleCustom.outFitMedium500(
+        color: textDarkGrey(context), fontSize: 13);
     return ContextMenuWidget(
       child: Container(
         color: bgLightGrey(context),
@@ -65,10 +67,10 @@ class CommentCard extends StatelessWidget {
                       },
                       username: comment?.user?.fullname ?? '',
                       isVerify: comment?.user?.isVerify,
+                      style: metaStyle,
                       child: Text(
                           '${comment?.createdAt?.timeAgo ?? ''}${comment?.isPinned == 1 ? AppRes.postPinIcon : ''}',
-                          style: TextStyleCustom.outFitLight300(
-                              color: textLightGrey(context)))),
+                          style: metaStyle)),
                   const SizedBox(height: 3),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

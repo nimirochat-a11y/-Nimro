@@ -14,13 +14,17 @@ class TextStyleCustom {
     Color? color,
     double? opacity,
     double fontSize = 14,
-  }) =>
-      TextStyle(
-          color: color?.withValues(alpha: opacity ?? 1),
-          fontSize: _scale(fontSize),
-          fontFamily: fontFamily,
-          fontWeight: fontWeight,
-          fontFamilyFallback: FontRes.arabicFallback);
+  }) {
+    final isArabic = (Get.locale?.languageCode ?? 'ar') == 'ar';
+    return TextStyle(
+        color: color?.withValues(alpha: opacity ?? 1),
+        fontSize: _scale(fontSize),
+        // Arabic UI uses Cairo for both scripts so English words in Arabic
+        // sentences keep the same family, weight and optical size.
+        fontFamily: isArabic ? FontRes.cairo : fontFamily,
+        fontWeight: fontWeight,
+        fontFamilyFallback: FontRes.arabicFallback);
+  }
 
   static TextStyle outFitBlack900(
           {Color? color, double? opacity, double fontSize = 14}) =>

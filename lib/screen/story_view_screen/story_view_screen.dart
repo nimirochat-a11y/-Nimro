@@ -51,6 +51,8 @@ class StoryViewSheet extends StatelessWidget {
 
                 bool isMyStory = item.story?.userId == myUser?.id;
                 User? user = item.story?.user;
+                final metaStyle = TextStyleCustom.outFitMedium500(
+                    color: whitePure(context), fontSize: 12);
 
                 return SizedBox(
                   height: 75,
@@ -79,15 +81,11 @@ class StoryViewSheet extends StatelessWidget {
                               FullNameWithBlueTick(
                                 username: user?.fullname,
                                 isVerify: user?.isVerify,
-                                fontColor: whitePure(context),
-                                fontSize: 12,
                                 iconSize: 17,
+                                style: metaStyle,
                                 child: Text(
                                   item.story?.date ?? '',
-                                  style: TextStyleCustom.outFitLight300(
-                                    color: whitePure(context),
-                                    fontSize: 13,
-                                  ),
+                                  style: metaStyle,
                                 ),
                               ),
                               if (item.story?.music != null)

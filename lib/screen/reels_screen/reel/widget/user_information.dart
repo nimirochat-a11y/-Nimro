@@ -22,7 +22,6 @@ import 'package:nimiro/screen/location_screen/location_screen.dart';
 import 'package:nimiro/screen/reels_screen/reel/reel_page_controller.dart';
 import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/utilities/asset_res.dart';
-import 'package:nimiro/utilities/font_res.dart';
 import 'package:nimiro/utilities/text_style_custom.dart';
 import 'package:nimiro/utilities/theme_res.dart';
 
@@ -350,10 +349,6 @@ class _UserDescriptionState extends State<UserDescription> {
                             text: text,
                             style: textStyle?.copyWith(
                               color: whitePure(context).withValues(alpha: .8),
-                              fontFamily: FontRes.outFitMedium500,
-                              fontWeight: FontWeight.w500,
-                              fontFamilyFallback: FontRes.arabicFallback,
-                              fontSize: 15,
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () async {
@@ -370,11 +365,7 @@ class _UserDescriptionState extends State<UserDescription> {
                       return TextSpan(
                         text: text,
                         style: textStyle?.copyWith(
-                            color: whitePure(context).withValues(alpha: .8),
-                            fontFamily: FontRes.outFitMedium500,
-                            fontWeight: FontWeight.w500,
-                            fontFamilyFallback: FontRes.arabicFallback,
-                            fontSize: 15),
+                            color: whitePure(context).withValues(alpha: .8)),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
                             User? user = widget

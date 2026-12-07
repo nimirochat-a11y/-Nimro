@@ -97,7 +97,7 @@ jobs:
           rm -f build/app/outputs/flutter-apk/app-release.apk
           flutter build apk --release \
             --target-platform android-arm64,android-arm,android-x64 \
-            --build-name=1.1.85 --build-number=4095
+            --build-name=1.1.86 --build-number=4096
           cp build/app/outputs/flutter-apk/app-release.apk \
              build/app/outputs/flutter-apk/nimiro-1.1.85.apk
 

@@ -187,7 +187,8 @@ class MyApp extends StatelessWidget {
       // ThemeRes entirely, so the app renders light regardless of the device
       // setting and regardless of any dark_mode value left in local storage.
       themeMode: ThemeMode.light,
-      theme: ThemeRes.lightTheme(context),
+      theme: ThemeRes.lightTheme(context,
+          languageCode: SessionManager.instance.getLang()),
       debugShowCheckedModeBanner: false,
       home: const SplashScreen(),
     );
