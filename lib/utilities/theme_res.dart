@@ -14,9 +14,7 @@ import 'package:nimiro/utilities/font_res.dart';
 class ThemeRes {
   /// Theme light mode
 
-  static ThemeData lightTheme(BuildContext context,
-      {String languageCode = 'ar'}) {
-    final isArabic = languageCode == 'ar';
+  static ThemeData lightTheme(BuildContext context) {
     return ThemeData(
       scaffoldBackgroundColor: ColorRes.whitePure,
       colorScheme: const ColorScheme.light(
@@ -32,7 +30,9 @@ class ThemeRes {
           backgroundColor: ColorRes.bgLightGrey,
           foregroundColor: ColorRes.textDarkGrey,
           iconTheme: IconThemeData(color: ColorRes.textDarkGrey)),
-      fontFamily: isArabic ? FontRes.cairo : FontRes.outFitRegular400,
+      // Outfit for Latin, Cairo for Arabic (fallback). One family pair in
+      // both locales: the script decides the face, never the UI language.
+      fontFamily: FontRes.outFitRegular400,
       fontFamilyFallback: FontRes.arabicFallback,
       bottomSheetTheme:
           const BottomSheetThemeData(backgroundColor: ColorRes.whitePure),

@@ -1,30 +1,23 @@
 import 'package:flutter/cupertino.dart';
 import 'package:nimiro/utilities/font_res.dart';
-import 'package:get/get.dart';
 
 class TextStyleCustom {
-  static double _scale(double size) {
-    final lang = Get.locale?.languageCode ?? 'ar';
-    return lang == 'ar' ? size : size * 0.86;
-  }
-
   static TextStyle _style({
     required String fontFamily,
     required FontWeight fontWeight,
     Color? color,
     double? opacity,
     double fontSize = 14,
-  }) {
-    final isArabic = (Get.locale?.languageCode ?? 'ar') == 'ar';
-    return TextStyle(
-        color: color?.withValues(alpha: opacity ?? 1),
-        fontSize: _scale(fontSize),
-        // Arabic UI uses Cairo for both scripts so English words in Arabic
-        // sentences keep the same family, weight and optical size.
-        fontFamily: isArabic ? FontRes.cairo : fontFamily,
-        fontWeight: fontWeight,
-        fontFamilyFallback: FontRes.arabicFallback);
-  }
+  }) =>
+      TextStyle(
+          color: color?.withValues(alpha: opacity ?? 1),
+          // Latin glyphs use the requested Outfit/Unbounded family, Arabic
+          // glyphs fall back to Cairo. Font size and weight are identical in
+          // every locale, so mixed Arabic/Latin lines stay balanced.
+          fontSize: fontSize,
+          fontFamily: fontFamily,
+          fontWeight: fontWeight,
+          fontFamilyFallback: FontRes.arabicFallback);
 
   static TextStyle outFitBlack900(
           {Color? color, double? opacity, double fontSize = 14}) =>
