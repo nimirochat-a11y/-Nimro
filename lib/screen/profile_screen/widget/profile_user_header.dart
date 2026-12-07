@@ -337,8 +337,8 @@ class StatColumn extends StatelessWidget {
         const SizedBox(width: 4),
         Text(label.capitalize ?? '',
             style: labelStyle ??
-                TextStyleCustom.outFitLight300(
-                  color: textLightGrey(context),
+                TextStyleCustom.outFitRegular400(
+                  color: textDarkGrey(context),
                   fontSize: 15,
                 )),
       ],
@@ -478,8 +478,8 @@ class UserBioView extends StatelessWidget {
     }
     return Text(
       user?.bio ?? '',
-      style: TextStyleCustom.outFitLight300(
-          color: textLightGrey(context), fontSize: 16),
+      style: TextStyleCustom.outFitRegular400(
+          color: textDarkGrey(context), fontSize: 16),
     );
   }
 }

@@ -42,6 +42,11 @@ class PostViewInfoHeader extends StatelessWidget {
     User? user = profileController.user;
     final metaStyle = TextStyleCustom.outFitMedium500(
         color: textDarkGrey(context), fontSize: 13);
+    // Cairo reads lighter than Outfit at the same weight, so Arabic dates use
+    // one step heavier to keep the name/date pair visually balanced.
+    final isArabic = (Get.locale?.languageCode ?? 'ar') == 'ar';
+    final dateStyle =
+        isArabic ? metaStyle.copyWith(fontWeight: FontWeight.w600) : metaStyle;
 
     return Row(
       children: [
@@ -58,7 +63,7 @@ class PostViewInfoHeader extends StatelessWidget {
                 child: Text(
                     '${post.createdAt?.timeAgo ?? ''} '
                     '${(post.isPinned == 1 && shouldShowPinOption && post.userId == SessionManager.instance.getUserID()) ? AppRes.postPinIcon : ''}',
-                    style: metaStyle),
+                    style: dateStyle),
                 onTap: () {
                   NavigationService.shared.openProfileScreen(user);
                 },
@@ -73,8 +78,8 @@ class PostViewInfoHeader extends StatelessWidget {
                   },
                   child: Text(
                     post.placeTitle ?? '',
-                    style: TextStyleCustom.outFitLight300(
-                        color: textLightGrey(context), fontSize: 13),
+                    style: TextStyleCustom.outFitRegular400(
+                        color: textDarkGrey(context), fontSize: 13),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
