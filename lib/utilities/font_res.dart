@@ -1,27 +1,21 @@
 class FontRes {
-  /// Cairo covers Arabic + Latin, so it is the primary family for the Arabic
-  /// UI and the fallback for Arabic glyphs inside the English UI.
-  static const String cairo = 'Cairo';
+  /// Facebook-style type pair: Noto Sans covers Latin and Noto Sans Arabic
+  /// covers Arabic, matching the fonts Facebook uses on Android. The pair is
+  /// declared for every weight, so mixed Arabic/Latin lines keep the same
+  /// size and weight in all locales.
+  static const String notoSansArabic = 'NotoSansArabic';
 
-  /// Arabic-capable fallback used whenever a glyph is missing from the
-  /// Outfit/Unbounded families (which cover Latin only).
-  static const List<String> arabicFallback = <String>[cairo];
+  /// Arabic-capable fallback used whenever a glyph is missing from the Latin
+  /// Noto Sans families.
+  static const List<String> arabicFallback = <String>[notoSansArabic];
 
-  static const String outFitBlack900 = 'Black';
-  static const String outFitExtraBold800 = 'ExtraBold';
-  static const String outFitBold700 = 'Bold';
-  static const String outFitSemiBold600 = 'SemiBold';
-  static const String outFitMedium500 = 'Medium';
-  static const String outFitRegular400 = 'Regular';
-  static const String outFitLight300 = 'Light';
-  static const String outFitExtraLight200 = 'ExtraLight';
-  static const String outFitThin100 = 'Thin';
-  static const String unboundedBlack900 = 'Unbounded-Black';
-  static const String unboundedBold700 = 'Unbounded-Bold';
-  static const String unboundedExtraBold800 = 'Unbounded-ExtraBold';
-  static const String unboundedExtraLight100 = 'Unbounded-ExtraLight';
-  static const String unboundedLight200 = 'Unbounded-Light';
-  static const String unboundedMedium500 = 'Unbounded-Medium';
-  static const String unboundedRegular400 = 'Unbounded-Regular';
-  static const String unboundedSemiBold600 = 'Unbounded-SemiBold';
+  static const String notoSansBlack900 = 'NotoSansBlack';
+  static const String notoSansExtraBold800 = 'NotoSansExtraBold';
+  static const String notoSansBold700 = 'NotoSansBold';
+  static const String notoSansSemiBold600 = 'NotoSansSemiBold';
+  static const String notoSansMedium500 = 'NotoSansMedium';
+  static const String notoSansRegular400 = 'NotoSansRegular';
+  static const String notoSansLight300 = 'NotoSansLight';
+  static const String notoSansExtraLight200 = 'NotoSansExtraLight';
+  static const String notoSansThin100 = 'NotoSansThin';
 }

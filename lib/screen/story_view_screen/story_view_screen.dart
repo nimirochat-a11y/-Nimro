@@ -53,10 +53,6 @@ class StoryViewSheet extends StatelessWidget {
                 User? user = item.story?.user;
                 final metaStyle = TextStyleCustom.outFitMedium500(
                     color: whitePure(context), fontSize: 12);
-                final isArabic = (Get.locale?.languageCode ?? 'ar') == 'ar';
-                final dateStyle = isArabic
-                    ? metaStyle.copyWith(fontWeight: FontWeight.w600)
-                    : metaStyle;
 
                 return SizedBox(
                   height: 75,
@@ -89,7 +85,7 @@ class StoryViewSheet extends StatelessWidget {
                                 style: metaStyle,
                                 child: Text(
                                   item.story?.date ?? '',
-                                  style: dateStyle,
+                                  style: metaStyle,
                                 ),
                               ),
                               if (item.story?.music != null)

@@ -39,9 +39,6 @@ class CommentCard extends StatelessWidget {
     }
     final metaStyle = TextStyleCustom.outFitMedium500(
         color: textDarkGrey(context), fontSize: 13);
-    final isArabic = (Get.locale?.languageCode ?? 'ar') == 'ar';
-    final dateStyle =
-        isArabic ? metaStyle.copyWith(fontWeight: FontWeight.w600) : metaStyle;
     return ContextMenuWidget(
       child: Container(
         color: bgLightGrey(context),
@@ -73,7 +70,7 @@ class CommentCard extends StatelessWidget {
                       style: metaStyle,
                       child: Text(
                           '${comment?.createdAt?.timeAgo ?? ''}${comment?.isPinned == 1 ? AppRes.postPinIcon : ''}',
-                          style: dateStyle)),
+                          style: metaStyle)),
                   const SizedBox(height: 3),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,

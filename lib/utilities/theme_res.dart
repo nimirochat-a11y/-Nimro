@@ -30,9 +30,10 @@ class ThemeRes {
           backgroundColor: ColorRes.bgLightGrey,
           foregroundColor: ColorRes.textDarkGrey,
           iconTheme: IconThemeData(color: ColorRes.textDarkGrey)),
-      // Outfit for Latin, Cairo for Arabic (fallback). One family pair in
-      // both locales: the script decides the face, never the UI language.
-      fontFamily: FontRes.outFitRegular400,
+      // Facebook-style pair in both locales: Noto Sans for Latin, Noto Sans
+      // Arabic as the glyph fallback. The script decides the face, never the
+      // UI language.
+      fontFamily: FontRes.notoSansRegular400,
       fontFamilyFallback: FontRes.arabicFallback,
       bottomSheetTheme:
           const BottomSheetThemeData(backgroundColor: ColorRes.whitePure),

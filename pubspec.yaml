@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.1.88+4098
+version: 1.1.89+4099
 
 environment:
   sdk: ^3.5.4
@@ -179,7 +179,7 @@ flutter:
     - assets/gifts/svga/
     - assets/gifts/images/
     - assets/gifts/hero/
-    - assets/fonts/OFL-Cairo.txt
+    - assets/fonts/OFL-NotoSans.txt
     - android/app/src/main/res/mipmap-hdpi/
     - ios/Runner/Assets.xcassets/AppIcon.appiconset/
 
@@ -195,94 +195,65 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: Black
+    # Facebook-style pair: Noto Sans for Latin and Noto Sans Arabic for Arabic.
+    # One family per weight guarantees the exact file is selected; the Arabic
+    # family is registered for every weight and used as the glyph fallback, so
+    # mixed lines keep the same size and weight in every locale.
+    - family: NotoSansThin
       fonts:
-        - asset: assets/fonts/Outfit-Black.ttf
-          weight: 900
-    - family: Bold
-      fonts:
-        - asset: assets/fonts/Outfit-Bold.ttf
-          weight: 700
-    - family: ExtraBold
-      fonts:
-        - asset: assets/fonts/Outfit-ExtraBold.ttf
-          weight: 800
-    - family: ExtraLight
-      fonts:
-        - asset: assets/fonts/Outfit-ExtraLight.ttf
-          weight: 200
-    - family: Light
-      fonts:
-        - asset: assets/fonts/Outfit-Light.ttf
-          weight: 300
-    - family: Medium
-      fonts:
-        - asset: assets/fonts/Outfit-Medium.ttf
-          weight: 500
-    - family: Regular
-      fonts:
-        - asset: assets/fonts/Outfit-Regular.ttf
-          weight: 400
-    - family: SemiBold
-      fonts:
-        - asset: assets/fonts/Outfit-SemiBold.ttf
-          weight: 600
-    - family: Thin
-      fonts:
-        - asset: assets/fonts/Outfit-Thin.ttf
+        - asset: assets/fonts/NotoSans-Thin.ttf
           weight: 100
-    - family: Unbounded-Black
+    - family: NotoSansExtraLight
       fonts:
-        - asset: assets/fonts/Unbounded-Black.ttf
+        - asset: assets/fonts/NotoSans-ExtraLight.ttf
+          weight: 200
+    - family: NotoSansLight
+      fonts:
+        - asset: assets/fonts/NotoSans-Light.ttf
+          weight: 300
+    - family: NotoSansRegular
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+          weight: 400
+    - family: NotoSansMedium
+      fonts:
+        - asset: assets/fonts/NotoSans-Medium.ttf
+          weight: 500
+    - family: NotoSansSemiBold
+      fonts:
+        - asset: assets/fonts/NotoSans-SemiBold.ttf
+          weight: 600
+    - family: NotoSansBold
+      fonts:
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
+    - family: NotoSansExtraBold
+      fonts:
+        - asset: assets/fonts/NotoSans-ExtraBold.ttf
+          weight: 800
+    - family: NotoSansBlack
+      fonts:
+        - asset: assets/fonts/NotoSans-Black.ttf
           weight: 900
-    - family: Unbounded-Bold
+    - family: NotoSansArabic
       fonts:
-        - asset: assets/fonts/Unbounded-Bold.ttf
-          weight: 700
-    - family: Unbounded-ExtraBold
-      fonts:
-        - asset: assets/fonts/Unbounded-ExtraBold.ttf
-          weight: 800
-    - family: Unbounded-ExtraLight
-      fonts:
-        - asset: assets/fonts/Unbounded-ExtraLight.ttf
+        - asset: assets/fonts/NotoSansArabic-Thin.ttf
+          weight: 100
+        - asset: assets/fonts/NotoSansArabic-ExtraLight.ttf
           weight: 200
-    - family: Unbounded-Light
-      fonts:
-        - asset: assets/fonts/Unbounded-Light.ttf
+        - asset: assets/fonts/NotoSansArabic-Light.ttf
           weight: 300
-    - family: Unbounded-Medium
-      fonts:
-        - asset: assets/fonts/Unbounded-Medium.ttf
-          weight: 500
-    - family: Unbounded-Regular
-      fonts:
-        - asset: assets/fonts/Unbounded-Regular.ttf
+        - asset: assets/fonts/NotoSansArabic-Regular.ttf
           weight: 400
-    - family: Unbounded-SemiBold
-      fonts:
-        - asset: assets/fonts/Unbounded-SemiBold.ttf
-          weight: 600
-    # Arabic fallback. Outfit/Unbounded have no Arabic glyphs, so Android used
-    # to fall back to the bare system font. Cairo covers Arabic + Latin and is
-    # registered for every weight so bold Arabic text keeps its weight.
-    - family: Cairo
-      fonts:
-        - asset: assets/fonts/Cairo-ExtraLight.ttf
-          weight: 200
-        - asset: assets/fonts/Cairo-Light.ttf
-          weight: 300
-        - asset: assets/fonts/Cairo-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/Cairo-Medium.ttf
+        - asset: assets/fonts/NotoSansArabic-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Cairo-SemiBold.ttf
+        - asset: assets/fonts/NotoSansArabic-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Cairo-Bold.ttf
+        - asset: assets/fonts/NotoSansArabic-Bold.ttf
           weight: 700
-        - asset: assets/fonts/Cairo-ExtraBold.ttf
+        - asset: assets/fonts/NotoSansArabic-ExtraBold.ttf
           weight: 800
-        - asset: assets/fonts/Cairo-Black.ttf
+        - asset: assets/fonts/NotoSansArabic-Black.ttf
           weight: 900
 
 sentry:
