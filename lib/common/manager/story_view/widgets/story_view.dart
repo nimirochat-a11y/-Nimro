@@ -602,8 +602,14 @@ class StoryViewState extends State<StoryView> with TickerProviderStateMixin {
       widget.onStoryShow!(storyItem);
     }
 
-    _animationController =
-        AnimationController(duration: storyItem.duration, vsync: this);
+    _animationController = AnimationController(
+      duration: storyItem.duration,
+      vsync: this,
+      // The progress timer is content, not decoration. Without this, Android
+      // "remove animations" / animation scale 0 shrinks the story to 5% of
+      // its real duration (an 18s story finishes in under a second).
+      animationBehavior: AnimationBehavior.preserve,
+    );
     _animationController?.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
         storyItem.shown = true;
@@ -780,7 +786,6 @@ class StoryViewState extends State<StoryView> with TickerProviderStateMixin {
                                             PageData(it!.duration, it.shown))
                                         .toList(),
                                     _currentAnimation,
-                                    key: UniqueKey(),
                                     indicatorHeight: widget.inline
                                         ? IndicatorHeight.small
                                         : IndicatorHeight.large,
@@ -1114,18 +1119,54 @@ class PageBar extends StatefulWidget {
 }
 
 class PageBarState extends State<PageBar> {
-  double spacing = 4;
+  double spacing = 6;
+  VoidCallback? _animationListener;
 
   @override
   void initState() {
     super.initState();
+    spacing = _spacingFor(widget.pages.length);
+    _attachAnimationListener(widget.animation);
+  }
 
-    int count = widget.pages.length;
-    spacing = (count > 15) ? 1 : ((count > 10) ? 2 : 4);
+  @override
+  void didUpdateWidget(covariant PageBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
 
-    widget.animation!.addListener(() {
-      setState(() {});
-    });
+    if (oldWidget.animation != widget.animation) {
+      _detachAnimationListener(oldWidget.animation);
+      _attachAnimationListener(widget.animation);
+    }
+    if (oldWidget.pages.length != widget.pages.length) {
+      spacing = _spacingFor(widget.pages.length);
+    }
+  }
+
+  @override
+  void dispose() {
+    _detachAnimationListener(widget.animation);
+    super.dispose();
+  }
+
+  /// Keep the gaps readable with a handful of stories, and tighten them only
+  /// when the bar has to fit many segments.
+  double _spacingFor(int count) {
+    if (count > 15) return 1;
+    if (count > 10) return 2;
+    if (count > 5) return 4;
+    return 6;
+  }
+
+  void _attachAnimationListener(Animation<double>? animation) {
+    _animationListener ??= () => setState(() {});
+    animation?.addListener(_animationListener!);
+  }
+
+  void _detachAnimationListener(Animation<double>? animation) {
+    final listener = _animationListener;
+    if (listener != null) {
+      animation?.removeListener(listener);
+    }
   }
 
   @override
@@ -1141,22 +1182,28 @@ class PageBarState extends State<PageBar> {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: widget.pages.map((it) {
-        return Expanded(
-          child: Container(
-            padding:
-                EdgeInsets.only(right: widget.pages.last == it ? 0 : spacing),
-            child: StoryProgressIndicator(
-              isPlaying(it) ? widget.animation!.value : (it.shown ? 1 : 0),
-              indicatorHeight:
-                  widget.indicatorHeight == IndicatorHeight.large ? 5 : 3,
-              indicatorColor: widget.indicatorColor,
-            ),
+    final bars = <Widget>[];
+    for (var i = 0; i < widget.pages.length; i++) {
+      // Put the gap between the bars instead of inside them so every segment
+      // keeps exactly the same width, even with two or three stories.
+      if (i > 0) {
+        bars.add(SizedBox(width: spacing));
+      }
+      final page = widget.pages[i];
+      bars.add(
+        Expanded(
+          child: StoryProgressIndicator(
+            isPlaying(page)
+                ? (widget.animation?.value ?? 0.0)
+                : (page.shown ? 1.0 : 0.0),
+            indicatorHeight:
+                widget.indicatorHeight == IndicatorHeight.large ? 5 : 3,
+            indicatorColor: widget.indicatorColor,
           ),
-        );
-      }).toList(),
-    );
+        ),
+      );
+    }
+    return Row(children: bars);
   }
 }
 
