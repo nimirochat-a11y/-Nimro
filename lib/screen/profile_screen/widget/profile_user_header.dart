@@ -478,8 +478,12 @@ class UserBioView extends StatelessWidget {
     }
     return Text(
       user?.bio ?? '',
+      // Emoji glyphs report much taller metrics than Noto Sans, which made
+      // every bio line look double-spaced. Pinning the line height keeps the
+      // spacing the same whether or not a line contains an emoji.
       style: TextStyleCustom.outFitRegular400(
-          color: textDarkGrey(context), fontSize: 16),
+              color: textDarkGrey(context), fontSize: 16)
+          .copyWith(height: 1.35),
     );
   }
 }
