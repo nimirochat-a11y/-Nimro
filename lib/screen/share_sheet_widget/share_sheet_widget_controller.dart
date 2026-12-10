@@ -58,17 +58,41 @@ class ShareSheetWidgetController extends BaseController {
 
   @override
   void onReady() {
-    DefaultCacheManager()
-        .getSingleFile(setting?.watermarkImage?.addBaseURL() ?? '')
-        .then((value) {
-      waterMarkPath.value = value.path;
-      Future.delayed(const Duration(milliseconds: 250), () {
-        ScreenshotManager.captureScreenshot(screenShotKey).then((value) {
-          waterMarkPath.value = value?.path ?? '';
-        });
-      });
-    });
+    _prepareWatermark();
     super.onReady();
+  }
+
+  /// Makes sure the watermark overlay file is ready. The server-provided
+  /// watermark image is optional: when it is missing or fails to download,
+  /// the overlay falls back to the default logo + @username rendered in the
+  /// share sheet, so downloads never fail just because of the image.
+  Future<void> _prepareWatermark() async {
+    final url = (setting?.watermarkImage ?? '').addBaseURL();
+    if (url.isNotEmpty) {
+      try {
+        final file = await DefaultCacheManager().getSingleFile(url);
+        if (file.path.isNotEmpty) {
+          waterMarkPath.value = file.path;
+        }
+      } catch (e) {
+        Loggers.error('Watermark image download failed: $e');
+      }
+    }
+
+    // Capture the rendered overlay (image + @username) with a few retries so
+    // a slow first frame can never leave the download without a watermark.
+    for (int attempt = 0; attempt < 4; attempt++) {
+      await Future.delayed(const Duration(milliseconds: 300));
+      try {
+        final shot = await ScreenshotManager.captureScreenshot(screenShotKey);
+        if (shot != null && shot.path.isNotEmpty) {
+          waterMarkPath.value = shot.path;
+          return;
+        }
+      } catch (e) {
+        Loggers.error('Watermark capture attempt $attempt failed: $e');
+      }
+    }
   }
 
   @override
@@ -201,7 +225,13 @@ class ShareSheetWidgetController extends BaseController {
     }
   }
 
-  void _downloadReel(Post? reel) {
+  Future<void> _downloadReel(Post? reel) async {
+    final isWatermarkEnabled = setting?.watermarkStatus == 1;
+    if (isWatermarkEnabled && waterMarkPath.isEmpty) {
+      // The overlay is captured from the visible share sheet, so this must
+      // finish before the sheet closes.
+      await _prepareWatermark();
+    }
     Get.back();
     downloadReel(reel);
   }
@@ -221,28 +251,57 @@ class ShareSheetWidgetController extends BaseController {
       final isWatermarkEnabled = setting?.watermarkStatus == 1;
 
       if (isWatermarkEnabled) {
-        String outputPath = '${localPath}watermark_video.mp4';
-
         if (waterMarkPath.isEmpty) {
-          return showSnackBar(LKey.downloadingFailed.tr);
+          // Last-resort preparation (the sheet may already be closed here).
+          await _prepareWatermark();
         }
+        if (waterMarkPath.isEmpty) {
+          stopSnackBar();
+          showSnackBar(LKey.downloadingFailed.tr);
+          Loggers.error('Watermark overlay unavailable, download aborted');
+          return;
+        }
+
+        // Unique name per download: a fixed name can collide with a locked
+        // or leftover file and break the encoder on the second download.
+        final outputPath =
+            '${localPath}watermark_video_${DateTime.now().millisecondsSinceEpoch}.mp4';
+
         bool? result = await _retrytechPlugin.addWaterMarkInVideo(
             inputPath: videoInputPath,
             thumbnailPath: waterMarkPath.value,
             username: '@${reel?.user?.username ?? AppRes.appName}',
             outputPath: outputPath);
 
-        if (result == true) {
-          finalOutput = outputPath;
+        if (result != true) {
+          // Never save the un-watermarked video silently: the user asked for
+          // a watermark, so an encoder failure must surface as a failure.
+          stopSnackBar();
+          showSnackBar(LKey.downloadingFailed.tr);
+          Loggers.error('Watermark encoding failed, download aborted');
+          return;
         }
+
+        finalOutput = outputPath;
       }
 
       // Save to gallery
-      await Gal.putVideo(finalOutput);
-      stopSnackBar();
-      showSnackBar(LKey.downloadCompletedSuccessfully.tr);
-      Loggers.info(LKey.downloadCompletedSuccessfully.tr);
-    } on GalException catch (_) {
+      try {
+        await Gal.putVideo(finalOutput);
+      } catch (e) {
+        Loggers.error('Gallery save error: $e');
+        stopSnackBar();
+        showSnackBar(LKey.downloadingFailed.tr);
+        return;
+      }
+
+      // Clean the temporary watermarked copy, keep the cache original.
+      if (finalOutput != videoInputPath) {
+        try {
+          await File(finalOutput).delete();
+        } catch (_) {}
+      }
+
       stopSnackBar();
       showSnackBar(LKey.downloadCompletedSuccessfully.tr);
       Loggers.info(LKey.downloadCompletedSuccessfully.tr);

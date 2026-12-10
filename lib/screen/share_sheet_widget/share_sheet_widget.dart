@@ -52,8 +52,10 @@ class ShareSheetWidget extends StatelessWidget {
                 children: [
                   Obx(
                     () => controller.waterMarkPath.value.isEmpty
-                        ? const SizedBox()
-                        : Image.file(File(controller.waterMarkPath.value), fit: BoxFit.contain, height: 50, width: 100),
+                        ? Image.asset(AssetRes.nimiroLogo,
+                            fit: BoxFit.contain, height: 50, width: 100)
+                        : Image.file(File(controller.waterMarkPath.value),
+                            fit: BoxFit.contain, height: 50, width: 100),
                   ),
                   Text(
                     '@${post?.user?.username ?? AppRes.appName}',
