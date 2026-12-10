@@ -292,15 +292,23 @@ open class RetrytechPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
 
             Log.d("addWatermark", "Video resolution: ${videoWidth}x${videoHeight}")
 
-            // Fixed watermark pinned near the bottom (static, like the
-            // original placement), smaller (~32 px) and semi-transparent.
+            // Fixed watermark pinned to the BOTTOM (static, like the
+            // original placement — the library uses negative y for the
+            // bottom), small (~32 px) and fully visible.
             val imageScaleFactor = minOf(0.08f, 32f / videoWidth.toFloat())
+
+            val y = when {
+                videoHeight > 1080 -> -0.9f
+                videoHeight > 480 -> -0.85f
+                else -> -0.5f
+            }
+
             val imageOverlay = BitmapOverlay.createStaticBitmapOverlay(
                 bitmap,
                 StaticOverlaySettings.Builder()
-                    .setAlphaScale(0.55f)
+                    .setAlphaScale(1f)
                     .setScale(imageScaleFactor, imageScaleFactor)
-                    .setBackgroundFrameAnchor(0.75f, 0.90f)
+                    .setBackgroundFrameAnchor(0.75f, y)
                     .build()
             )
 
