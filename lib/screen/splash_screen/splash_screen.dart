@@ -54,6 +54,24 @@ class _SplashScreenState extends State<SplashScreen>
               ),
             ),
           ),
+          // Loading bar pinned to the bottom while the app finishes
+          // loading; it disappears automatically on navigation.
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(32, 0, 32, 40),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: const LinearProgressIndicator(
+                    minHeight: 4,
+                    backgroundColor: Color(0x1AFFFFFF),
+                    color: Color(0xFF3D8BFF),
+                  ),
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
