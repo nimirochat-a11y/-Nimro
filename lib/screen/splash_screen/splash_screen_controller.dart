@@ -17,7 +17,6 @@ import 'package:nimiro/model/general/settings_model.dart';
 import 'package:nimiro/model/user_model/user_model.dart';
 import 'package:nimiro/screen/auth_screen/login_screen.dart';
 import 'package:nimiro/screen/dashboard_screen/dashboard_screen.dart';
-import 'package:nimiro/screen/on_boarding_screen/on_boarding_screen.dart';
 
 class SplashScreenController extends BaseController {
   late StreamSubscription _subscription;
@@ -64,7 +63,7 @@ class SplashScreenController extends BaseController {
     if (showNavigate) {
       // Arabic and English are bundled with the app. Server language files are
       // intentionally not required for startup or for changing the locale.
-      var setting = SessionManager.instance.getSettings();
+      // (onboarding previously used the settings list here)
       // Do not write a default language on startup. Leaving `lang` unset lets
       // the dashboard adopt the account's saved language on first sign-in,
       // while an explicit choice made on this device stays authoritative.
@@ -83,13 +82,9 @@ class SplashScreenController extends BaseController {
         }
         await _openSignedInUser();
       } else {
-        bool onBoardingShow = SessionManager.instance
-            .getBool(SessionKeys.isOnBoardingScreenSelect);
-        if (onBoardingShow == false && (setting?.onBoarding ?? []).isNotEmpty) {
-          Get.off(() => const OnBoardingScreen());
-        } else {
-          Get.off(() => const LoginScreen());
-        }
+        // Onboarding screen removed from the flow: go straight to login.
+        SessionManager.instance.setBool(SessionKeys.isOnBoardingScreenSelect, true);
+        Get.off(() => const LoginScreen());
       }
     }
   }
