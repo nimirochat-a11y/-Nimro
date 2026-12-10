@@ -120,9 +120,6 @@ class ProfileCoverView extends StatelessWidget {
   static const double avatarSize = 90;
   static const double infoBlockExtra = 68;
 
-  void _goEdit() =>
-      Get.to(() => EditProfileScreen(onUpdateUser: controller.onUpdateUser));
-
   @override
   Widget build(BuildContext context) {
     bool isStoryAvailable = (user?.stories ?? []).isNotEmpty;
@@ -228,8 +225,8 @@ class ProfileCoverView extends StatelessWidget {
                                   tag: 'profile-${user?.id}',
                                   child: CustomImage(
                                     size: !isStoryAvailable
-                                        ? Size(avatarSize, avatarSize)
-                                        : Size(
+                                        ? const Size(avatarSize, avatarSize)
+                                        : const Size(
                                             avatarSize - 16, avatarSize - 16),
                                     image: user?.isBlock == true
                                         ? ''

@@ -29,7 +29,7 @@ class RequestWithdrawalScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
               child: Row(
                 children: [
-                  CustomBackButton(color: _navy, width: 35),
+                  const CustomBackButton(color: _navy, width: 35),
                   Expanded(
                     child: Text(
                       LKey.requestWithdrawal.tr,

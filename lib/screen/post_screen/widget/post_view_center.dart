@@ -1,6 +1,3 @@
-import 'package:nimiro/common/manager/logger.dart';
-import 'package:gal/gal.dart';
-import 'package:http/http.dart' as http;
 import 'package:dismissible_page/dismissible_page.dart';
 import 'package:figma_squircle_updated/figma_squircle.dart';
 import 'package:flutter/gestures.dart';
@@ -10,7 +7,6 @@ import 'package:readmore/readmore.dart';
 import 'package:nimiro/common/extensions/string_extension.dart';
 import 'package:nimiro/common/service/navigation/navigate_with_controller.dart';
 import 'package:nimiro/common/service/url_extractor/parsers/base_parser.dart';
-import 'package:nimiro/common/widget/custom_bg_circle_button.dart';
 import 'package:nimiro/common/widget/custom_image.dart';
 import 'package:nimiro/common/widget/custom_page_indicator.dart';
 import 'package:nimiro/common/widget/double_tap_detector.dart';

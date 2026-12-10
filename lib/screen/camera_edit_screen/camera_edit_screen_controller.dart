@@ -110,9 +110,9 @@ class CameraEditScreenController extends BaseController {
             if (musicId != -1) Params.soundID: '$musicId',
           },
           'files': [
-            {'field': '${Params.content}', 'path': content},
+            {'field': Params.content, 'path': content},
             if (type == PostStoryContentType.storyVideo && thumbnail != null)
-              {'field': '${Params.thumbnail}', 'path': thumbnail},
+              {'field': Params.thumbnail, 'path': thumbnail},
           ],
         }
       ], onProgress: (p) {

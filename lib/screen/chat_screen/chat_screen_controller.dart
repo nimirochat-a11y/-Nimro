@@ -515,7 +515,6 @@ class ChatScreenController extends BlockUserController
     }
   }
 
-  RxBool isLoading = false.obs;
   onChatActionTap(ChatAction action) {
     if (conversationUser.value.iAmBlocked ?? false) {
       return showSnackBar(_blockedMessage());
@@ -610,7 +609,7 @@ class ChatScreenController extends BlockUserController
         'url': WebService.setting.uploadFileGivePath,
         'fields': {},
         'files': [
-          {'field': '${Params.file}', 'path': mediaFile.file.path},
+          {'field': Params.file, 'path': mediaFile.file.path},
         ],
       },
       if (!isImageMessage)
@@ -619,7 +618,7 @@ class ChatScreenController extends BlockUserController
           'url': WebService.setting.uploadFileGivePath,
           'fields': {},
           'files': [
-            {'field': '${Params.file}', 'path': mediaFile.thumbNail.path},
+            {'field': Params.file, 'path': mediaFile.thumbNail.path},
           ],
         },
       {

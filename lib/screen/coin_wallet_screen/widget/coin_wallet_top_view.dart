@@ -39,7 +39,7 @@ class CoinWalletTopView extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  CustomBackButton(color: Colors.white, width: 35),
+                  const CustomBackButton(color: Colors.white, width: 35),
                   Text(
                     LKey.coinShop.tr,
                     style: TextStyleCustom.unboundedMedium500(

@@ -23,7 +23,7 @@ class SupabaseService {
     try {
       // Supabase init is best-effort during the migration phase: never let a
       // slow/unreachable Supabase endpoint hang the app splash screen.
-      await Supabase.initialize(url: url, anonKey: anonKey)
+      await Supabase.initialize(url: url, publishableKey: anonKey)
           .timeout(const Duration(seconds: 15));
       _initialized = true;
     } catch (e) {

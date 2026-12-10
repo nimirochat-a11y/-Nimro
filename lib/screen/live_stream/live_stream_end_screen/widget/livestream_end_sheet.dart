@@ -12,7 +12,6 @@ import 'package:nimiro/model/livestream/livestream_user_state.dart';
 import 'package:nimiro/screen/live_stream/livestream_screen/widget/live_stream_background_blur_image.dart';
 import 'package:nimiro/utilities/style_res.dart';
 import 'package:nimiro/utilities/text_style_custom.dart';
-import 'package:nimiro/utilities/theme_res.dart';
 import 'package:nimiro/utilities/color_res.dart';
 
 class LivestreamEndSheet extends StatelessWidget {

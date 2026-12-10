@@ -10,7 +10,6 @@ import 'package:nimiro/common/manager/session_manager.dart';
 import 'package:nimiro/model/post_story/comment/fetch_comment_model.dart';
 import 'package:nimiro/model/post_story/post_model.dart';
 import 'package:nimiro/screen/comment_sheet/helper/comment_helper.dart';
-import 'package:nimiro/screen/dashboard_screen/dashboard_screen_controller.dart';
 import 'package:nimiro/screen/profile_screen/profile_screen_controller.dart';
 import 'package:nimiro/screen/profile_screen/widget/post_options_sheet.dart';
 import 'package:nimiro/screen/reels_screen/reel/reel_page_controller.dart';

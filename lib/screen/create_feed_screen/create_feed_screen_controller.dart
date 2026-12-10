@@ -559,9 +559,9 @@ class CreateFeedScreenController extends BaseController {
             Params.artist: artistName,
           },
           'files': [
-            {'field': '${Params.sound}', 'path': extractAudioPath},
+            {'field': Params.sound, 'path': extractAudioPath},
             if (profileImage != null)
-              {'field': '${Params.image}', 'path': profileImage.path},
+              {'field': Params.image, 'path': profileImage.path},
           ],
         };
       } else {
@@ -580,7 +580,7 @@ class CreateFeedScreenController extends BaseController {
         'url': WebService.setting.uploadFileGivePath,
         'fields': {},
         'files': [
-          {'field': '${Params.file}', 'path': videoPath},
+          {'field': Params.file, 'path': videoPath},
         ],
       },
       {
@@ -588,7 +588,7 @@ class CreateFeedScreenController extends BaseController {
         'url': WebService.setting.uploadFileGivePath,
         'fields': {},
         'files': [
-          {'field': '${Params.file}', 'path': content.thumbNail ?? ''},
+          {'field': Params.file, 'path': content.thumbNail ?? ''},
         ],
       },
     ];
@@ -598,10 +598,10 @@ class CreateFeedScreenController extends BaseController {
         if (entry.key != Params.video && entry.key != Params.thumbnail)
           entry.key: entry.value,
     };
-    finalFields['${Params.video}'] = '@s${steps.length - 2}.data';
-    finalFields['${Params.thumbnail}'] = '@s${steps.length - 1}.data';
+    finalFields[Params.video] = '@s${steps.length - 2}.data';
+    finalFields[Params.thumbnail] = '@s${steps.length - 1}.data';
     if (musicStep != null) {
-      finalFields['${Params.soundID}'] = '@s0.data.id';
+      finalFields[Params.soundID] = '@s0.data.id';
     }
     steps.add({
       'kind': 'api',
@@ -716,7 +716,7 @@ class CreateFeedScreenController extends BaseController {
           'url': WebService.setting.uploadFileGivePath,
           'fields': {},
           'files': [
-            {'field': '${Params.file}', 'path': image},
+            {'field': Params.file, 'path': image},
           ],
         },
     ];
@@ -829,7 +829,7 @@ class CreateFeedScreenController extends BaseController {
         'url': WebService.setting.uploadFileGivePath,
         'fields': {},
         'files': [
-          {'field': '${Params.file}', 'path': finalVideoFile.path},
+          {'field': Params.file, 'path': finalVideoFile.path},
         ],
       },
       {
@@ -837,7 +837,7 @@ class CreateFeedScreenController extends BaseController {
         'url': WebService.setting.uploadFileGivePath,
         'fields': {},
         'files': [
-          {'field': '${Params.file}', 'path': finalThumbnailFile.path},
+          {'field': Params.file, 'path': finalThumbnailFile.path},
         ],
       },
     ];
@@ -846,8 +846,8 @@ class CreateFeedScreenController extends BaseController {
         if (entry.key != Params.video && entry.key != Params.thumbnail)
           entry.key: entry.value,
     };
-    finalFields['${Params.video}'] = '@s0.data';
-    finalFields['${Params.thumbnail}'] = '@s1.data';
+    finalFields[Params.video] = '@s0.data';
+    finalFields[Params.thumbnail] = '@s1.data';
     steps.add({
       'kind': 'api',
       'url': WebService.addPostStory.addPostFeedVideo,

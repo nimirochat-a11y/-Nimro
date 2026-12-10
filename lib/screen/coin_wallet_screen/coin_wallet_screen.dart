@@ -117,7 +117,7 @@ class _SupportBanner extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    Icon(Icons.favorite, size: 12, color: ColorRes.likeRed),
+                    const Icon(Icons.favorite, size: 12, color: ColorRes.likeRed),
                   ],
                 ),
               ],
