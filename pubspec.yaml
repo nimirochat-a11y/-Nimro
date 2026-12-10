@@ -139,10 +139,9 @@ dependencies:
   image: ^4.5.4
 
   ### 🔌 Custom Plugins
+  # Vendored copy (packages/retrytech_plugin): fixed watermark overlay scale.
   retrytech_plugin:
-    git:
-      url: https://gitlab.com/jeelkhokhariya59/retrytech_plugin.git
-      ref: master
+    path: packages/retrytech_plugin
   image_cropper: ^12.2.1
   flutter_background_service: ^5.1.0
   device_info_plus: ^12.4.0
