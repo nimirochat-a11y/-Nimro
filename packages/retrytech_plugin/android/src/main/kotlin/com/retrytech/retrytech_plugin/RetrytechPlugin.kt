@@ -292,11 +292,10 @@ open class RetrytechPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
 
             Log.d("addWatermark", "Video resolution: ${videoWidth}x${videoHeight}")
 
-            // Overlay width capped at ~110 px (or 18% of the frame, whichever
-            // is smaller) so the watermark never dominates small videos.
-            // (Previously 0.5x on sub-480px videos made it cover half the
-            // frame.)
-            val imageScaleFactor = minOf(0.18f, 110f / videoWidth.toFloat())
+            // Overlay width capped at ~64 px (or 12% of the frame, whichever
+            // is smaller) so the watermark stays small and unobtrusive on
+            // every video size.
+            val imageScaleFactor = minOf(0.12f, 64f / videoWidth.toFloat())
             val y = when {
                 videoHeight > 1080 -> -.9f
                 videoHeight > 480 -> -.85f
