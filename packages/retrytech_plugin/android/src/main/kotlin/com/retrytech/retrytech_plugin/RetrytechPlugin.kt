@@ -249,6 +249,46 @@ open class RetrytechPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
         }
     }
 
+    private fun buildWatermarkSequence(
+        inputUri: Uri,
+        bitmap: Bitmap,
+        scale: Float,
+        anchorX: Float,
+        anchorY: Float,
+        startUs: Long,
+        endUs: Long
+    ): EditedMediaItemSequence {
+        val mediaItemBuilder = MediaItem.Builder().setUri(inputUri)
+        if (startUs > 0 || endUs > 0) {
+            mediaItemBuilder.setClippingConfiguration(
+                MediaItem.ClippingConfiguration.Builder()
+                    .setStartPositionUs(startUs)
+                    .setEndPositionUs(endUs)
+                    .build()
+            )
+        }
+
+        val imageOverlay = BitmapOverlay.createStaticBitmapOverlay(
+            bitmap,
+            StaticOverlaySettings.Builder()
+                .setAlphaScale(1f)
+                .setScale(scale, scale)
+                .setBackgroundFrameAnchor(anchorX, anchorY)
+                .build()
+        )
+
+        val effects = Effects(
+            emptyList(), // No video effects
+            listOf(OverlayEffect(listOf(imageOverlay)))
+        )
+
+        val editedItem = EditedMediaItem.Builder(mediaItemBuilder.build())
+            .setEffects(effects)
+            .build()
+
+        return EditedMediaItemSequence.Builder(listOf(editedItem)).build()
+    }
+
     @UnstableApi
     fun addWatermarkToVideo(arguments: Map<String, String>, result: Result) {
         try {
@@ -282,6 +322,9 @@ open class RetrytechPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
             val videoHeight =
                 retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)
                     ?.toIntOrNull() ?: 0
+            val videoDurationUs =
+                retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)
+                    ?.toLongOrNull() ?: 0L
             retriever.release()
 
             if (videoWidth == 0 || videoHeight == 0) {
@@ -292,39 +335,41 @@ open class RetrytechPlugin : FlutterPlugin, MethodCallHandler, ActivityAware {
 
             Log.d("addWatermark", "Video resolution: ${videoWidth}x${videoHeight}")
 
-            // Overlay width capped at ~64 px (or 12% of the frame, whichever
-            // is smaller) so the watermark stays small and unobtrusive on
-            // every video size.
-            val imageScaleFactor = minOf(0.12f, 64f / videoWidth.toFloat())
-            val y = when {
-                videoHeight > 1080 -> -.9f
-                videoHeight > 480 -> -.85f
-                else -> -0.5f
+            // Small, crisp watermark (~48 px wide, never more than 10% of the
+            // frame). The video is split into segments and the watermark
+            // moves between the corners like TikTok.
+            val imageScaleFactor = minOf(0.10f, 48f / videoWidth.toFloat())
+            val anchors = listOf(
+                0.85f to 0.12f, // top-right
+                0.85f to 0.88f, // bottom-right
+                0.15f to 0.88f, // bottom-left
+                0.15f to 0.12f  // top-left
+            )
+
+            val sequences = mutableListOf<EditedMediaItemSequence>()
+            if (videoDurationUs > 4_000_000L) {
+                val segmentCount = 4
+                val segmentUs = videoDurationUs / segmentCount
+                for (i in 0 until segmentCount) {
+                    val startUs = i * segmentUs
+                    val endUs = if (i == segmentCount - 1) videoDurationUs else (i + 1) * segmentUs
+                    val (ax, ay) = anchors[i % anchors.size]
+                    sequences.add(
+                        buildWatermarkSequence(
+                            inputUri, bitmap, imageScaleFactor, ax, ay, startUs, endUs
+                        )
+                    )
+                }
+            } else {
+                // Very short videos: single segment, bottom-right corner.
+                sequences.add(
+                    buildWatermarkSequence(
+                        inputUri, bitmap, imageScaleFactor, 0.85f, 0.88f, 0L, videoDurationUs
+                    )
+                )
             }
 
-            val imageOverlay = BitmapOverlay.createStaticBitmapOverlay(
-                bitmap,
-                StaticOverlaySettings.Builder()
-                    .setAlphaScale(1f)
-                    .setScale(imageScaleFactor, imageScaleFactor)
-                    .setBackgroundFrameAnchor(0.75f, y) // Fixed Y anchor
-                    .build()
-            )
-
-            val effects = Effects(
-                emptyList(), // No video effects
-                listOf(OverlayEffect(listOf(imageOverlay)))
-            )
-
-            val editedItem = EditedMediaItem.Builder(MediaItem.fromUri(inputUri))
-                .setEffects(effects)
-                .build()
-
-            val composition = Composition.Builder(
-                listOf(
-                    EditedMediaItemSequence.Builder(listOf(editedItem)).build()
-                )
-            ).build()
+            val composition = Composition.Builder(sequences).build()
 
             Transformer.Builder(context!!)
                 .setPortraitEncodingEnabled(true)
