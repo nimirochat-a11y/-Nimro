@@ -153,6 +153,7 @@ class ChatApiRepository {
   }
 
   Future<Map<String, dynamic>?> getMessage(String messageId) async {
+    if (messageId.isEmpty || messageId == 'null') return null;
     final decoded = await _post('/fetchMessage', {'doc_id': messageId});
     final data = decoded?['data'];
 
@@ -161,6 +162,10 @@ class ChatApiRepository {
 
   Future<void> updateMessage(
       String messageId, Map<String, dynamic> data) async {
+    if (messageId.isEmpty || messageId == 'null') {
+      Loggers.error('updateMessage skipped: empty doc_id');
+      return;
+    }
     await _post('/updateMessage', {
       'doc_id': messageId,
       'data': jsonEncode(data),
@@ -168,6 +173,10 @@ class ChatApiRepository {
   }
 
   Future<void> deleteMessage(String messageId) async {
+    if (messageId.isEmpty || messageId == 'null') {
+      Loggers.error('deleteMessage skipped: empty doc_id');
+      return;
+    }
     await _post('/deleteMessage', {'doc_id': messageId});
   }
 
@@ -176,6 +185,10 @@ class ChatApiRepository {
     required int limit,
     String? cursorAfterDocumentId,
   }) async {
+    if (conversationId.isEmpty || conversationId == 'null') {
+      Loggers.error('listMessages skipped: empty conversation_id');
+      return MessageDocList([]);
+    }
     final decoded = await _post('/fetchMessages', {
       'conversation_id': conversationId,
       'limit': '$limit',

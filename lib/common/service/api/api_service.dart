@@ -34,6 +34,32 @@ class ApiService {
   static final ApiService instance = ApiService._();
 
   final Map<CancelToken, http.Client> _activeClients = {};
+  /// One retry for transient network failures (DNS lookup failures,
+  /// timeouts, dropped sockets). Most of the on-device errors reported as
+  /// crashes are exactly these, and a single quick retry absorbs them
+  /// without any user-visible change.
+  Future<http.Response> _postWithRetry(
+    http.Client client,
+    Uri uri,
+    Map<String, String> headers,
+    Map<String, String> body,
+  ) async {
+    for (int attempt = 0; ; attempt++) {
+      try {
+        return await client
+            .post(uri, headers: headers, body: body)
+            .timeout(const Duration(seconds: 12));
+      } catch (e) {
+        final transient = e is SocketException ||
+            e is TimeoutException ||
+            e is http.ClientException;
+        if (!transient || attempt >= 1) rethrow;
+        await Future.delayed(const Duration(milliseconds: 700));
+      }
+    }
+  }
+
+
 
   var header = {Params.apikey: apiKey};
 
@@ -67,9 +93,8 @@ class ApiService {
     Loggers.info("header: $header");
     Loggers.info("Parameters: ${params.isEmpty ? "Empty" : params}");
     try {
-      final response = await client
-          .post(Uri.parse(url), headers: header, body: params)
-          .timeout(const Duration(seconds: 12));
+      final response = await _postWithRetry(
+          client, Uri.parse(url), header, params);
       Loggers.success(response.statusCode);
       if (cancelToken?.isCancelled ?? false) {
         if (kDebugMode) {

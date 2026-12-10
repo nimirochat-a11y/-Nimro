@@ -763,6 +763,7 @@ class ChatScreenController extends BlockUserController
   }
 
   void onDeleteForYou(MessageData message) async {
+    if (message.id == null) return;
     await Future.delayed(const Duration(milliseconds: 200));
     try {
       final data = await _repo.getMessage(message.id.toString());
@@ -948,6 +949,7 @@ class ChatScreenController extends BlockUserController
   }
 
   void removeStoryFromChat(MessageData message) async {
+    if (message.id == null) return;
     try {
       final data = await _repo.getMessage(message.id.toString());
       if (data != null) {

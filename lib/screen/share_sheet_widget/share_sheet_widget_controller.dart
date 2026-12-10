@@ -11,7 +11,6 @@ import 'package:gal/gal.dart';
 import 'package:get/get.dart';
 import 'package:retrytech_plugin/retrytech_plugin.dart';
 import 'package:nimiro/common/controller/base_controller.dart';
-import 'package:nimiro/common/extensions/common_extension.dart';
 import 'package:nimiro/common/extensions/list_extension.dart';
 import 'package:nimiro/common/extensions/string_extension.dart';
 import 'package:nimiro/common/manager/logger.dart';
@@ -245,7 +244,6 @@ class ShareSheetWidgetController extends BaseController {
       // Download video file
       String videoInputPath =
           (await DefaultCacheManager().getSingleFile(videoUrl)).path;
-      final localPath = await PlatformPathExtension.localPath;
       String finalOutput = videoInputPath;
       // Watermarking (if enabled)
       final isWatermarkEnabled = setting?.watermarkStatus == 1;
@@ -262,10 +260,12 @@ class ShareSheetWidgetController extends BaseController {
           return;
         }
 
-        // Unique name per download: a fixed name can collide with a locked
-        // or leftover file and break the encoder on the second download.
+        // Write next to the cached input: the cache directory is always
+        // writable and is the same place the original video (which saves
+        // fine) lives. Writing into the documents dir used to leave the
+        // file missing for the gallery step (FileNotFoundException).
         final outputPath =
-            '${localPath}watermark_video_${DateTime.now().millisecondsSinceEpoch}.mp4';
+            '$videoInputPath.wm_${DateTime.now().millisecondsSinceEpoch}.mp4';
 
         bool? result = await _retrytechPlugin.addWaterMarkInVideo(
             inputPath: videoInputPath,
@@ -279,6 +279,16 @@ class ShareSheetWidgetController extends BaseController {
           stopSnackBar();
           showSnackBar(LKey.downloadingFailed.tr);
           Loggers.error('Watermark encoding failed, download aborted');
+          return;
+        }
+
+        // The plugin reports success only after the export completes, but
+        // verify the file is really there before handing it to the gallery.
+        final outputFile = File(outputPath);
+        if (!outputFile.existsSync() || outputFile.lengthSync() == 0) {
+          stopSnackBar();
+          showSnackBar(LKey.downloadingFailed.tr);
+          Loggers.error('Watermark output missing after encoding');
           return;
         }
 

@@ -67,8 +67,9 @@ class SupabaseService {
     // Start listening BEFORE launching the browser, so we never miss the
     // auth state change event if it fires before we'd otherwise subscribe.
     final sessionFuture = client.auth.onAuthStateChange
-        .firstWhere((s) => s.session != null)
-        .timeout(const Duration(seconds: 90));
+        .map((s) => s.session)
+        .firstWhere((s) => s != null)
+        .timeout(const Duration(seconds: 90), onTimeout: () => null);
     await client.auth.signInWithOAuth(
       provider,
       redirectTo: oauthRedirect,
@@ -78,7 +79,15 @@ class SupabaseService {
     // returned (deep link processed faster than we could await), use it
     // directly instead of waiting on the stream.
     final existingSession = client.auth.currentSession;
-    final authUser = existingSession?.user ?? (await sessionFuture).session?.user;
+    Session? freshSession;
+    try {
+      freshSession = await sessionFuture;
+    } catch (_) {
+      // The auth-state stream closed without a session (e.g. the user
+      // dismissed the OAuth flow): fall back to whatever session exists.
+      freshSession = client.auth.currentSession;
+    }
+    final authUser = existingSession?.user ?? freshSession?.user;
     if (authUser == null) {
       throw Exception('لم يتم استلام بيانات المستخدم من جوجل');
     }
