@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:get/get.dart';
 import 'package:nimiro/common/controller/base_controller.dart';
+import 'package:nimiro/utilities/app_res.dart';
 import 'package:nimiro/common/controller/restriction_guard.dart';
 import 'package:nimiro/common/extensions/common_extension.dart';
 import 'package:nimiro/common/functions/debounce_action.dart';
@@ -198,16 +199,47 @@ class PostScreenController extends BaseController {
     await PostService.instance.unSavePost(postId: post?.id?.convertInt ?? -1);
   }
 
-  void handlePinUnpinPost(int isPinned) {
+  Future<void> handlePinUnpinPost(int isPinned) async {
+    final post = postData.value;
+    if (post.id == null) return;
+
+    // Preferred path: the profile screen is open underneath (opened from a
+    // profile), so let it update its lists.
     if (Get.isRegistered<ProfileScreenController>(
         tag: ProfileScreenController.tag)) {
       final controller =
           Get.find<ProfileScreenController>(tag: ProfileScreenController.tag);
 
       if (isPinned == 0) {
-        controller.updatePinPost(postData.value);
+        await controller.updatePinPost(post);
       } else {
-        controller.updateUnPinPost(postData.value);
+        await controller.updateUnPinPost(post);
+      }
+      return;
+    }
+
+    // Fallback: the post was opened from anywhere else (feed, explore,
+    // nearby...). Previously the tap was silently ignored here because the
+    // profile controller was not registered — pinning appeared broken.
+    final StatusModel response = isPinned == 0
+        ? await PostService.instance.pinPost(postId: post.id!.convertInt)
+        : await PostService.instance.unpinPost(postId: post.id!.convertInt);
+
+    if (response.status == true) {
+      post.isPinned = isPinned == 0 ? 1 : 0;
+      postData.refresh();
+      if (isPinned == 0) {
+        showSnackBar(LKey.postPinned.tr);
+      }
+    } else {
+      final msg = response.message ?? '';
+      if (msg.toLowerCase().contains('you can pin')) {
+        showSnackBar(LKey.pinLimitExceeded.trParams({
+          'pin_count':
+              '${SessionManager.instance.getSettings()?.maxPostPins ?? AppRes.maxPinFeed}'
+        }));
+      } else {
+        showSnackBar(LKey.somethingWentWrong.tr);
       }
     }
   }

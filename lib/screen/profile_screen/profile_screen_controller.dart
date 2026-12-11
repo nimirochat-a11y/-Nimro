@@ -233,6 +233,17 @@ class ProfileScreenController extends BlockUserController
           post.isPinned = 1;
           reels.insert(0, post);
           reels.refresh();
+          showSnackBar(LKey.postPinned.tr);
+        } else {
+          final msg = model.message ?? '';
+          if (msg.toLowerCase().contains('you can pin')) {
+            showSnackBar(LKey.pinLimitExceeded.trParams({
+              'pin_count':
+                  '${settingData?.maxPostPins ?? AppRes.maxPinFeed}'
+            }));
+          } else {
+            showSnackBar(LKey.somethingWentWrong.tr);
+          }
         }
       } else {
         // showSnackBar('You can maximum ${settingData.value?.maxPostPins} pinned');
@@ -245,6 +256,9 @@ class ProfileScreenController extends BlockUserController
       StatusModel response = await unpinPost(post);
       if (response.status == true) {
         fetchReel(isEmpty: true);
+        showSnackBar(LKey.postUnpinned.tr);
+      } else {
+        showSnackBar(LKey.somethingWentWrong.tr);
       }
     }
   }
@@ -305,10 +319,22 @@ class ProfileScreenController extends BlockUserController
       if (response.status == true) {
         posts.removeWhere((element) => element.id == post.id);
         post.isPinned = 1;
-        final controller = Get.find<PostScreenController>(tag: '${post.id}');
-        controller.updatePost(post);
+        if (Get.isRegistered<PostScreenController>(tag: '${post.id}')) {
+          Get.find<PostScreenController>(tag: '${post.id}').updatePost(post);
+        }
         posts.insert(0, post);
         posts.refresh();
+        showSnackBar(LKey.postPinned.tr);
+      } else {
+        final msg = response.message ?? '';
+        if (msg.toLowerCase().contains('you can pin')) {
+          showSnackBar(LKey.pinLimitExceeded.trParams({
+            'pin_count':
+                '${settingData?.maxPostPins ?? AppRes.maxPinFeed}'
+          }));
+        } else {
+          showSnackBar(LKey.somethingWentWrong.tr);
+        }
       }
     } else {
       // showSnackBar('You can maximum ${settingData.value?.maxPostPins} pinned');
@@ -319,13 +345,17 @@ class ProfileScreenController extends BlockUserController
     }
   }
 
-  updateUnPinPost(Post post) async {
+  Future<void> updateUnPinPost(Post post) async {
     StatusModel response = await unpinPost(post);
     if (response.status == true) {
-      final controller = Get.find<PostScreenController>(tag: '${post.id}');
+      if (Get.isRegistered<PostScreenController>(tag: '${post.id}')) {
+        Get.find<PostScreenController>(tag: '${post.id}').updatePost(post);
+      }
       post.isPinned = 0;
-      controller.updatePost(post);
       fetchPost(isEmpty: true);
+      showSnackBar(LKey.postUnpinned.tr);
+    } else {
+      showSnackBar(LKey.somethingWentWrong.tr);
     }
   }
 
