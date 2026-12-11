@@ -39,10 +39,22 @@ class AppRes {
   static const int compressQualityInKB =
       100; // This value kb (Example: 100 means 100kb)
 
-  // Image Upload Quality
+  // Image Upload Quality (profile/chat thumbnails)
   static double maxWidth = 800;
   static double maxHeight = 800;
   static int imageQuality = 95; // ranging from 0-99
+
+  // Feed and story media are opened full-screen. 800px was visibly soft on
+  // modern phones, so keep enough pixels for a 1080p+ display.
+  static const double feedImageMaxWidth = 2560;
+  static const double feedImageMaxHeight = 2560;
+  static const int feedImageQuality = 95;
+  static const double storyImageMaxWidth = 1920;
+  static const double storyImageMaxHeight = 1920;
+
+  // Do not re-encode a clip that already fits the upload budget. The server
+  // accepts up to 55 MB per file; leave headroom for multipart + thumbnail.
+  static const int videoPreserveBelowBytes = 40 * 1024 * 1024;
 
   // Create Feed limit
   static int imageLimit = 5;

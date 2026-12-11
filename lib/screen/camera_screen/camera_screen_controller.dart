@@ -203,7 +203,10 @@ class CameraScreenController extends BaseController
           break;
 
         case CameraScreenType.story:
-          final mediaFile = await MediaPickerHelper.shared.pickMedia();
+          final mediaFile = await MediaPickerHelper.shared.pickMedia(
+            maxWidth: AppRes.storyImageMaxWidth,
+            maxHeight: AppRes.storyImageMaxHeight,
+          );
           if (mediaFile != null) {
             await (mediaFile.type == MediaType.image
                 ? handleImageStory(mediaFile)

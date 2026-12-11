@@ -20,20 +20,30 @@ class MediaPickerHelper {
   static final shared = MediaPickerHelper();
   final ImagePicker _picker = ImagePicker();
 
-  Future<List<XFile>> multipleImages({int? limit}) async {
+  Future<List<XFile>> multipleImages({
+    int? limit,
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+  }) async {
     return await _picker.pickMultiImage(
-        maxHeight: AppRes.maxHeight,
-        maxWidth: AppRes.maxWidth,
-        imageQuality: AppRes.imageQuality,
+        maxHeight: maxHeight ?? AppRes.maxHeight,
+        maxWidth: maxWidth ?? AppRes.maxWidth,
+        imageQuality: imageQuality ?? AppRes.imageQuality,
         limit: limit ?? AppRes.imageLimit);
   }
 
-  Future<XFile?> pickImage({required ImageSource source}) async {
+  Future<XFile?> pickImage({
+    required ImageSource source,
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+  }) async {
     try {
       return await _picker.pickImage(
-          maxHeight: AppRes.maxHeight,
-          maxWidth: AppRes.maxWidth,
-          imageQuality: AppRes.imageQuality,
+          maxHeight: maxHeight ?? AppRes.maxHeight,
+          maxWidth: maxWidth ?? AppRes.maxWidth,
+          imageQuality: imageQuality ?? AppRes.imageQuality,
           source: source);
     } on PlatformException catch (e) {
       Loggers.error(e.code);
@@ -60,11 +70,15 @@ class MediaPickerHelper {
     return null;
   }
 
-  Future<MediaFile?> pickMedia() async {
+  Future<MediaFile?> pickMedia({
+    double? maxWidth,
+    double? maxHeight,
+    int? imageQuality,
+  }) async {
     XFile? file = await _picker.pickMedia(
-      imageQuality: AppRes.imageQuality,
-      maxHeight: AppRes.maxHeight,
-      maxWidth: AppRes.maxWidth,
+      imageQuality: imageQuality ?? AppRes.imageQuality,
+      maxHeight: maxHeight ?? AppRes.maxHeight,
+      maxWidth: maxWidth ?? AppRes.maxWidth,
     );
 
     if (file != null) {
@@ -156,9 +170,29 @@ class MediaPickerHelper {
   }
 
   Future<XFile?> compressVideo(String filePath, String localPath) async {
+    // Never re-encode a clip that is already small enough to upload. This
+    // keeps the original resolution/bitrate instead of silently degrading it.
+    try {
+      final source = File(filePath);
+      if (await source.exists() &&
+          await source.length() <= AppRes.videoPreserveBelowBytes) {
+        Loggers.info(
+            'Video is below the compression threshold; keeping original.');
+        return XFile(filePath);
+      }
+    } catch (e) {
+      Loggers.error('Video size check failed: $e');
+    }
+
     MediaInfo oldFile = await getVideoInfo(filePath);
     Loggers.success('Old File ${oldFile.toJson()}');
-    MediaInfo? file = await VideoCompress.compressVideo(filePath);
+    // Res1920x1080Quality caps the output at 1080p. The old default
+    // (DefaultQuality) capped at 720p and looked soft full-screen.
+    MediaInfo? file = await VideoCompress.compressVideo(
+      filePath,
+      quality: VideoQuality.Res1920x1080Quality,
+      includeAudio: true,
+    );
     if (file?.file == null) {
       return null;
     }

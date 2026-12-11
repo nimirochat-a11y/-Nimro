@@ -945,14 +945,24 @@ class CreateFeedScreenController extends BaseController {
 
     if (remainingSlots >= 2) {
       final List<XFile> imageFiles =
-          await MediaPickerHelper.shared.multipleImages(limit: remainingSlots);
+          await MediaPickerHelper.shared.multipleImages(
+        limit: remainingSlots,
+        maxWidth: AppRes.feedImageMaxWidth,
+        maxHeight: AppRes.feedImageMaxHeight,
+        imageQuality: AppRes.feedImageQuality,
+      );
 
       images.addAll(imageFiles.map(
         (file) => ImageWithFilter(media: file, thumbnail: file),
       ));
     } else {
       final XFile? imageFile =
-          await MediaPickerHelper.shared.pickImage(source: ImageSource.gallery);
+          await MediaPickerHelper.shared.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: AppRes.feedImageMaxWidth,
+        maxHeight: AppRes.feedImageMaxHeight,
+        imageQuality: AppRes.feedImageQuality,
+      );
 
       if (imageFile != null) {
         images.add(ImageWithFilter(media: imageFile, thumbnail: imageFile));
@@ -997,7 +1007,12 @@ class CreateFeedScreenController extends BaseController {
 
   void onChangeReelCover() async {
     XFile? file =
-        await MediaPickerHelper.shared.pickImage(source: ImageSource.gallery);
+        await MediaPickerHelper.shared.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: AppRes.feedImageMaxWidth,
+      maxHeight: AppRes.feedImageMaxHeight,
+      imageQuality: AppRes.feedImageQuality,
+    );
     if (file != null) {
       Uint8List bytes = await file.readAsBytes();
       content.update((val) {
